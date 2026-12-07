@@ -73,7 +73,7 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 
 <section id="setup" class="box" hidden>
   <h2>Pirmas paleidimas</h2>
-  <div id="setupOwner"><p class="muted">Sukurk direktoriaus PIN kodą (4–6 skaičiai).</p>
+  <div id="setupOwner"><p class="muted">Sukurk PD PIN kodą (4–6 skaičiai).</p>
   <div class="row"><input id="sPin" inputmode="numeric" maxlength="6" placeholder="PIN" autocomplete="off"><button class="pri" data-act="setup">Sukurti</button></div></div>
   <p id="setupOther" class="muted">Grafikas dar neparuoštas. Palauk, kol Gustas jį sukonfigūruos.</p>
 </section>
@@ -297,7 +297,7 @@ function renderDay(me,dir){
     else if(own)h+=`<div class="note small">Šiai dienai tavo prašymas jau pateiktas.</div>`;
     else if(act.length>=LIMIT)h+=`<div class="note small"><b>Diena pilna.</b> Šią dieną jau nebus ${LIMIT} vedėjai – pasirink kitą dieną.</div>`;
     else{if(S.type==='paid'&&b.left<1)S.type='unpaid';
-      h+=`<p class="lbl">Noriu nebūti šią dieną</p><div class="seg"><button class="${S.type==='paid'?'on':''}" data-act="type" data-t="paid" ${b.left<1?'disabled':''}>Apmokamos (${b.left})</button><button class="${S.type==='unpaid'?'on':''}" data-act="type" data-t="unpaid">Neapmokamos</button></div><input id="note" maxlength="200" placeholder="Pastaba (nebūtina)" style="margin-top:8px"><button class="pri" data-act="req" style="width:100%;margin-top:8px" ${S.busy?'disabled':''}>Pateikti prašymą direktoriui</button>`}
+      h+=`<p class="lbl">Noriu nebūti šią dieną</p><div class="seg"><button class="${S.type==='paid'?'on':''}" data-act="type" data-t="paid" ${b.left<1?'disabled':''}>Apmokamos (${b.left})</button><button class="${S.type==='unpaid'?'on':''}" data-act="type" data-t="unpaid">Neapmokamos</button></div><input id="note" maxlength="200" placeholder="Pastaba (nebūtina)" style="margin-top:8px"><button class="pri" data-act="req" style="width:100%;margin-top:8px" ${S.busy?'disabled':''}>Pateikti prašymą PD</button>`}
   }
   $('#day').innerHTML=h;
 }
@@ -358,7 +358,7 @@ async function submitReq(){
   try{
     for(const slot of [1,2]){
       const r=await call({op:'claim',id:d+'_'+slot,data:{hostId:me.id,date:d,type:S.type,note,status:'pending'}});
-      if(r.ok){toast('Prašymas išsiųstas direktoriui');load();return}
+      if(r.ok){toast('Prašymas išsiųstas PD');load();return}
     }
     toast('Kažkas ką tik užėmė paskutinę vietą šiai dienai');
   }catch(e){fail(e)}finally{S.busy=false;render()}
