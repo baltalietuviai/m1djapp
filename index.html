@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grafikas (demo)</title>
-<meta name="theme-color" content="#3b3f46"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-32.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Grafikas"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-
+<title>M1 grafikas</title>
+<meta name="theme-color" content="#1244ff"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="M1 grafikas"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: studijos darbo lenta – trumpa, aiški, be puošmenų
    IDEA: eterio grafikas su raudona „ON AIR“ lempute
@@ -23,27 +23,7 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
 .muted{color:var(--mute)}.small{font-size:14px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><style>
-/* DEMO išvaizda: be logotipo, sisteminiai šriftai, pilka paletė */
-:root{--blue:#3b3f46;--deep:#3b3f46;--red:#c0392b;--bg:light-dark(#fff,#1c1d20);--card:light-dark(#f4f4f5,#26282c);--ink:light-dark(#1f2124,#ececee);--mute:light-dark(#6b6f76,#9a9ea6);--line:light-dark(#dcdde0,#3a3d42)}
-*{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-stretch:normal!important;letter-spacing:normal!important;animation:none!important;text-shadow:none!important}
-h1,h2,h3{font-weight:600!important}
-.top{background:var(--bg)!important;color:var(--ink)!important;box-shadow:none!important;border-bottom:1px solid var(--line)}
-.top h1 span{border-left:0!important;padding-left:0!important}.top h1 small{color:var(--mute)}
-#out{color:var(--ink)!important;border-color:var(--line)!important}
-.role{background:var(--card)!important}.role button{color:var(--ink)!important}.role button.on{background:var(--ink)!important;color:var(--bg)!important}
-.hero{background:var(--card)!important;color:var(--ink)!important;clip-path:none!important;padding-bottom:110px!important}
-.hero::after,.now::after{display:none!important}
-.hero h2{font-size:clamp(26px,5vw,34px)!important}
-.lineup div{background:var(--bg)!important;border:1px solid var(--line)}.lineup div.live{background:var(--ink)!important;color:var(--bg)!important}
-.card{box-shadow:none!important;border-radius:10px!important}
-.now{background:var(--card)!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--line);border-radius:10px!important}
-.now .bar{background:var(--line)!important}.now .bar b{background:var(--ink)!important}
-.calc{box-shadow:none!important;border-radius:10px!important}.c{border-radius:6px!important}.panel{border-radius:10px!important}
-.c.td{background:var(--ink)!important;color:var(--bg)!important}
-.demo{display:inline-block;font-size:12px;border:1px dashed var(--mute);color:var(--mute);padding:2px 8px;border-radius:4px;margin-bottom:10px}
-</style>
-</head><body>
+</style></head><body>
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.15)}
@@ -59,7 +39,7 @@ h1,h2,h3{font-weight:600!important}
 #out{min-height:38px;padding:0 12px;font-size:14px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 @media(max-width:520px){.top h1 small{display:none}}
 </style>
-<header class="top"><div class="wrap"><h1><span>Vedėjų grafikas</span><small>demo versija</small></h1><span id="role" class="role" hidden></span><span id="who"></span><button id="out" data-act="out" hidden>Atsijungti</button></div></header>
+<header class="top"><div class="wrap"><span class="lamp">ON AIR</span><h1><img src="logo-w.png" alt="M1" class="lg"><span>Grafikas</span><small>106.8 FM</small></h1><span id="role" class="role" hidden></span><span id="who"></span><button id="out" data-act="out" hidden>Atsijungti</button></div></header>
 
 <style>
 .hero{background:linear-gradient(160deg,var(--blue) 40%,var(--deep));color:#fff;padding:clamp(28px,5vw,56px) max(4vw,14px) 140px;text-align:center;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);position:relative}
@@ -100,12 +80,11 @@ h1,h2,h3{font-weight:600!important}
 
 <section id="login" hidden>
   <div class="hero">
-    
-    <span class="demo">DEMO · dar kuriama</span>
+    <img src="logo-w.png" alt="M1" class="big-lg"><span class="sign">ON AIR</span>
     <h2 id="hT">M1 grafikas</h2>
     <p id="hS">Vedėjų grafikas, laisvos dienos ir atostogos</p>
-    
-    
+    <div class="dial" aria-hidden="true"><svg id="dial"></svg></div>
+    <div class="eq" aria-hidden="true" id="eq"></div>
     <div class="lineup" id="lineup"></div>
   </div>
   <div class="card">
@@ -133,7 +112,9 @@ h1,h2,h3{font-weight:600!important}
 .c{aspect-ratio:1/1;min-height:0;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:var(--card);border:2px solid transparent;border-radius:14px;font-weight:600;transition:transform .12s}.c:active{transform:scale(.94)}
 .c .n{font-size:15px}.c.past{opacity:.4}.c.td{background:var(--blue);color:#fff}.c.td .dots i{outline:1.5px solid #fff}
 .c.sel{border-color:var(--blue);background:var(--bg)}.c.full{background:light-dark(#fde3e1,#3a1614)}
-.c.nw{opacity:.3;background:transparent}.c.mine{box-shadow:inset 0 0 0 2px var(--wait)}
+.c.nw{opacity:.3;background:transparent}.c.rng{background:light-dark(#dbe3ff,#1b2a7a)}.c.rng.nw{opacity:.55}.c.re{border-color:var(--blue);background:var(--blue);color:#fff}
+.rhint{font-size:13px;color:var(--mute);margin-top:8px}
+.c.mine{box-shadow:inset 0 0 0 2px var(--wait)}
 .dots{display:flex;gap:3px;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--wait)}.dots i.approved{background:var(--ok)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}
 .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--k)}
@@ -156,6 +137,7 @@ h1,h2,h3{font-weight:600!important}
       <div class="mhead"><button data-act="prev" aria-label="Ankstesnis mėnuo">‹</button><h2 id="mon"></h2><button data-act="next" aria-label="Kitas mėnuo">›</button></div>
       <div class="grid" id="grid"></div>
       <div class="legend"><span style="--k:var(--wait)">laukia patvirtinimo</span><span style="--k:var(--ok)">patvirtinta</span><span style="--k:var(--red)">diena pilna (2/2)</span><span style="--k:var(--line)">blyškios – tavo nedarbo dienos</span></div>
+      <p class="rhint" id="rhint">Kelios dienos iš karto: paspausk pirmą dieną, tada paskutinę – kaip renkantis skrydžio datas.</p>
     </div>
     <style>
     .panel{background:var(--card);border-radius:20px;padding:20px}
@@ -196,6 +178,11 @@ td.num{text-align:right;white-space:nowrap}
 <div id="toast" role="status"></div>
 
 <script>
+{const sv=document.getElementById('dial');let g='';const W=560,y=56;
+for(let f=88;f<=108;f+=.5){const x=12+(f-88)/20*(W-24),maj=f%2===0;g+=`<line x1="${x}" x2="${x}" y1="${maj?y-26:y-14}" y2="${y}" stroke="#fff" stroke-opacity="${maj?.9:.45}" stroke-width="${maj?2:1}"/>`;if(maj&&f%4===0)g+=`<text x="${x}" y="${y+22}" fill="#fff" fill-opacity=".7" font-size="13" text-anchor="middle" font-family="Inter">${f}</text>`}
+const nx=12+(106.8-88)/20*(W-24);g+=`<rect x="${nx-2}" y="4" width="4" height="62" rx="2" fill="#ff2d3a"/><circle cx="${nx}" cy="6" r="6" fill="#ff2d3a"/>`;
+sv.setAttribute('viewBox','0 0 '+W+' 86');sv.innerHTML=g;
+document.getElementById('eq').innerHTML=Array.from({length:22},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s;animation-duration:${.6+(i*53%50)/100}s"></i>`).join('')}
 
 {
 const $=s=>document.querySelector(s);
@@ -220,7 +207,7 @@ const TYPE={paid:'Apmokamos',unpaid:'Neapmokamos'};
 const LIMIT=2,today=ymd(new Date()),year=String(new Date().getFullYear());
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const tab=Math.random().toString(36).slice(2);
-const S={db:null,user:null,owner:false,ready:false,cfg:{},hosts:[],shows:[],reqs:[],me:ls.get('m1me'),role:ls.get('m1role')||'host',pinH:ls.get('m1pin'),dirH:ls.get('m1dir'),pick:null,m:new Date(),sel:today,type:'paid',busy:false,confirm:null};
+const S={db:null,user:null,owner:false,ready:false,cfg:{},hosts:[],shows:[],reqs:[],me:ls.get('m1me'),end:null,anchor:false,role:ls.get('m1role')||'host',pinH:ls.get('m1pin'),dirH:ls.get('m1dir'),pick:null,m:new Date(),sel:today,type:'paid',busy:false,confirm:null};
 S.m.setDate(1);
 const hash=async p=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('m1grafikas:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)};
@@ -292,11 +279,13 @@ function renderCal(){
   $('#mon').textContent=MON[m]+' '+y;
   let h=DS.map(d=>`<div class="dh">${d}</div>`).join('')+'<div></div>'.repeat(first);
   for(let i=1;i<=n;i++){const d=y+'-'+pad(m+1)+'-'+pad(i),rs=onDay(d);
-    const c=['c',d===today&&'td',d===S.sel&&'sel',rs.length>=LIMIT&&'full',rs.some(r=>r.hostId===S.me)&&'mine',meH()&&!isDir()&&!works(S.me,d)&&'nw',d<today&&'past'].filter(Boolean).join(' ');
+    const c=['c',d===today&&'td',(d===S.sel||d===S.end)&&'sel',S.end&&d>=S.sel&&d<=S.end&&'rng',S.end&&(d===S.sel||d===S.end)&&'re',rs.length>=LIMIT&&'full',rs.some(r=>r.hostId===S.me)&&'mine',meH()&&!isDir()&&!works(S.me,d)&&'nw',d<today&&'past'].filter(Boolean).join(' ');
     h+=`<button class="${c}" data-act="day" data-d="${d}" aria-label="${esc(nice(d))}, nebus ${rs.length}"><span class="n">${i}</span><span class="dots">${rs.map(r=>`<i class="${esc(r.status)}"></i>`).join('')}</span></button>`}
   $('#grid').innerHTML=h;
 }
 function renderDay(me,dir){
+  $('#rhint').hidden=!me;
+  if(me&&S.end)return renderRange(me);
   const d=S.sel,rs=S.reqs.filter(r=>r.date===d),act=rs.filter(active),offIds=act.map(r=>r.hostId),sh=showsOn(d);
   let h=`<h3>${esc(nice(d))}</h3><p class="muted small">${act.length}/${LIMIT} vedėjai pasižymėję nebūti</p>`;
   h+=`<p class="lbl">Laidos</p>`+(sh.length?sh.map(s=>`<div class="li"><span class="t">${esc(s.time)}</span><span class="f"><b>${esc(s.title)}</b><br><span class="small">${(s.hostIds||[]).map(id=>`<span class="${offIds.includes(id)?'off':''}">${esc(nm(id))}</span>`).join(', ')||'<span class="muted">vedėjai nepriskirti</span>'}</span>${s.note?`<br><span class="small muted">${esc(s.note)}</span>`:''}</span></div>`).join(''):`<p class="muted small">Šiai dienai laidų tvarkaraštyje nėra.</p>`);
@@ -326,6 +315,38 @@ function renderDir(){
   if($('#shDays')&&!$('#shDays').children.length)$('#shDays').innerHTML=DS.map((d,i)=>`<label><input type="checkbox" value="${i}">${d}</label>`).join('');
 }
 
+function rangeDays(a,b){const o=[];const x=parse(a),e=parse(b);while(x<=e&&o.length<62){o.push(ymd(x));x.setDate(x.getDate()+1)}return o}
+function rangePlan(me){
+  const ok=[],skip=[];
+  for(const d of rangeDays(S.sel,S.end)){const act=onDay(d);
+    if(!works(me.id,d))continue;
+    if(d<today)skip.push([d,'praėjusi diena']);else if(act.some(r=>r.hostId===me.id))skip.push([d,'jau pateikta']);
+    else if(act.length>=LIMIT)skip.push([d,'diena pilna (2/2)']);else ok.push(d)}
+  return{ok,skip}}
+const short=d=>{const x=parse(d);return x.getDate()+' '+MONG[x.getMonth()]};
+function renderRange(me){
+  const {ok,skip}=rangePlan(me),b=bal(me.id),all=rangeDays(S.sel,S.end).length;
+  if(S.type==='paid'&&b.left<ok.length)S.type='unpaid';
+  let h=`<h3>${esc(short(S.sel))} – ${esc(short(S.end))}</h3><p class="muted small">Pažymėta ${all} d. · tavo darbo dienų, kurias galima prašyti: <b>${ok.length}</b></p>`;
+  if(ok.length)h+=`<p class="lbl">Bus pateikta</p>`+ok.map(d=>`<div class="li"><span class="f">${esc(nice(d))}</span><span class="tag">${onDay(d).length}/${LIMIT}</span></div>`).join('');
+  if(skip.length)h+=`<p class="lbl">Praleidžiama</p>`+skip.map(([d,w])=>`<div class="li"><span class="f off">${esc(nice(d))}</span><span class="small muted">${esc(w)}</span></div>`).join('');
+  if(!ok.length)h+=`<div class="note small">Šiame laikotarpyje nėra dienų, kurių galėtum prašyti. Tavo nedarbo dienos neskaičiuojamos.</div>`;
+  else h+=`<p class="lbl">Atostogų tipas</p><div class="seg"><button class="${S.type==='paid'?'on':''}" data-act="type" data-t="paid" ${b.left<ok.length?'disabled':''}>Apmokamos (liko ${b.left})</button><button class="${S.type==='unpaid'?'on':''}" data-act="type" data-t="unpaid">Neapmokamos</button></div>${b.left<ok.length?`<p class="small muted" style="margin:6px 0 0">Apmokamų dienų neužtenka visam laikotarpiui – sutrumpink jį arba rinkis neapmokamas.</p>`:''}<input id="note" maxlength="200" placeholder="Pastaba (nebūtina)" style="margin-top:8px"><button class="pri" data-act="reqR" style="width:100%;margin-top:8px" ${S.busy?'disabled':''}>Pateikti prašymą (${ok.length} d.)</button>`;
+  h+=`<button data-act="clr" style="width:100%;margin-top:8px">Atšaukti žymėjimą</button>`;
+  $('#day').innerHTML=h;
+}
+async function submitRange(){
+  const me=meH();if(!me||S.busy||!S.end)return;
+  const {ok}=rangePlan(me);if(!ok.length)return;
+  if(S.type==='paid'&&bal(me.id).left<ok.length)return toast('Nepakanka apmokamų atostogų dienų');
+  const note=($('#note')?.value||'').trim().slice(0,200);let n=0;const miss=[];
+  S.busy=true;render();
+  try{for(const d of ok){let got=false;
+      for(const slot of [1,2]){const r=await call({op:'claim',id:d+'_'+slot,data:{hostId:me.id,date:d,type:S.type,note,status:'pending'}});if(r.ok){got=true;break}}
+      got?n++:miss.push(short(d))}
+    toast(miss.length?`Pateikta ${n} d. Neužteko vietos: ${miss.join(', ')}`:`Prašymas pateiktas: ${n} d.`);S.end=null;S.anchor=false;
+  }catch(e){fail(e)}finally{S.busy=false;await load()}
+}
 async function submitReq(){
   const me=meH(),d=S.sel;if(!me||S.busy)return;
   if(!works(me.id,d))return toast('Šią dieną tu nedirbi');
@@ -363,7 +384,9 @@ document.addEventListener('click',async ev=>{
   else if(a==='out'){S.me=S.pinH=S.dirH=null;S.role='host';['m1me','m1pin','m1dir'].forEach(k=>ls.set(k,null));S.pick=null;render()}
   else if(a==='setup'){const p=$('#sPin').value.trim();if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');const hh=await hash(p);await S.db.doc('config/main').set({dirHash:hh});S.dirH=hh;ls.set('m1dir',hh);toast('Paruošta! Dabar pridėk vedėjus.')}
   else if(a==='prev'||a==='next'){S.m.setMonth(S.m.getMonth()+(a==='next'?1:-1));renderCal()}
-  else if(a==='day'){S.sel=b.dataset.d;render();if(innerWidth<860)$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='day'){const dd=b.dataset.d,hm=meH()&&!isDir();if(hm&&S.anchor&&!S.end&&dd>S.sel){S.end=dd;S.anchor=false}else{S.sel=dd;S.end=null;S.anchor=hm};render();if(innerWidth<860)$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='clr'){S.end=null;S.anchor=true;render()}
+  else if(a==='reqR')await submitRange();
   else if(a==='type'){S.type=b.dataset.t;render()}
   else if(a==='req')await submitReq();
   else if(a==='ap'||a==='rj'){if(!isDir())return;await S.db.doc('requests/'+id).update({status:a==='ap'?'approved':'rejected',decided:Date.now()});toast(a==='ap'?'Patvirtinta':'Atmesta')}
