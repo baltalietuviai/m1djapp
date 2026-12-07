@@ -187,6 +187,13 @@ td.num{text-align:right;white-space:nowrap}
   <div id="pend"></div>
   <div id="leave" hidden></div>
 </section>
+<style>
+#selbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#selbar span{flex:1;font-weight:600;font-size:15px}#selbar small{display:block;font-weight:400;opacity:.7;font-size:12px}
+#selbar button{background:var(--blue);color:#fff;border:0;min-height:44px}
+@media(min-width:860px){#selbar{display:none!important}}
+</style>
+<div id="selbar" hidden><span id="selT"></span><button data-act="go">Tęsti ↓</button></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -219,7 +226,7 @@ const TYPE={paid:'Apmokamos',unpaid:'Neapmokamos'};
 const LIMIT=2,today=ymd(new Date()),year=String(new Date().getFullYear());
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const tab=Math.random().toString(36).slice(2);
-const S={db:null,user:null,owner:false,ready:false,cfg:{},hosts:[],shows:[],reqs:[],me:ls.get('m1me'),ptab:'pend',openH:{},end:null,anchor:false,role:ls.get('m1role')||'host',pinH:ls.get('m1pin'),dirH:ls.get('m1dir'),pick:null,m:new Date(),sel:today,type:'paid',busy:false,confirm:null};
+const S={db:null,user:null,owner:false,ready:false,cfg:{},hosts:[],shows:[],reqs:[],me:ls.get('m1me'),bar:false,ptab:'pend',openH:{},end:null,anchor:false,role:ls.get('m1role')||'host',pinH:ls.get('m1pin'),dirH:ls.get('m1dir'),pick:null,m:new Date(),sel:today,type:'paid',busy:false,confirm:null};
 S.m.setDate(1);
 const hash=async p=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('m1grafikas:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)};
@@ -254,6 +261,7 @@ function render(){
   if(!$('#login').hidden)renderLogin();
   if(!$('#main').hidden){renderNow();renderBal(me,dir);renderCal();renderDay(me,dir);renderMine(me)}
   if(dir)renderDir();
+  renderBar();
 }
 function mins(t){const m=String(t||'').match(/(\d{1,2})[:.](\d{2})\D+(\d{1,2})[:.](\d{2})/);return m?[+m[1]*60+ +m[2],+m[3]*60+ +m[4]]:null}
 function onAir(){
@@ -299,7 +307,13 @@ function renderCal(){
     h+=`<button class="${c}" data-act="day" data-d="${d}" aria-label="${esc(nice(d))}, nebus ${rs.length}"><span class="n">${i}</span><span class="dots">${rs.map(r=>`<i class="${esc(r.status)}${r.hostId===S.me?' me':''}"></i>`).join('')}</span></button>`}
   $('#grid').innerHTML=h;
 }
+function renderBar(){
+  const on=S.bar&&S.ready&&!$('#main').hidden;$('#selbar').hidden=!on;if(!on)return;
+  const hm=meH()&&!isDir();
+  $('#selT').innerHTML=S.end?esc(short(S.sel))+' – '+esc(short(S.end))+'<small>Galima keisti: paspausk kitą dieną</small>':esc(short(S.sel))+(hm?'<small>Kelioms dienoms paspausk paskutinę dieną</small>':'');
+}
 function renderDay(me,dir){
+  renderBar();
   $('#rhint').hidden=!me;
   if(me&&S.end)return renderRange(me);
   const d=S.sel,rs=S.reqs.filter(r=>r.date===d),act=rs.filter(active),offIds=act.map(r=>r.hostId),sh=showsOn(d);
@@ -365,7 +379,7 @@ async function submitRange(){
   try{for(const d of ok){let got=false;
       for(const slot of [1,2]){const r=await call({op:'claim',id:d+'_'+slot,data:{hostId:me.id,date:d,type:S.type,note,status:'pending'}});if(r.ok){got=true;break}}
       got?n++:miss.push(short(d))}
-    toast(miss.length?`Pateikta ${n} d. Neužteko vietos: ${miss.join(', ')}`:`Prašymas pateiktas: ${n} d.`);S.end=null;S.anchor=false;
+    toast(miss.length?`Pateikta ${n} d. Neužteko vietos: ${miss.join(', ')}`:`Prašymas pateiktas: ${n} d.`);S.end=null;S.anchor=false;S.bar=false;
   }catch(e){fail(e)}finally{S.busy=false;await load()}
 }
 async function submitReq(){
@@ -379,7 +393,7 @@ async function submitReq(){
   try{
     for(const slot of [1,2]){
       const r=await call({op:'claim',id:d+'_'+slot,data:{hostId:me.id,date:d,type:S.type,note,status:'pending'}});
-      if(r.ok){toast('Prašymas išsiųstas PD');load();return}
+      if(r.ok){S.bar=false;toast('Prašymas išsiųstas PD');load();return}
     }
     toast('Kažkas ką tik užėmė paskutinę vietą šiai dienai');
   }catch(e){fail(e)}finally{S.busy=false;render()}
@@ -402,10 +416,11 @@ document.addEventListener('click',async ev=>{
     else{const h=host(S.pick);if(!h||hh!==h.pinHash)return toast('Neteisingas PIN');S.me=h.id;S.pinH=hh;S.role=h.isPD?'pd':'host';ls.set('m1role',S.role);ls.set('m1me',h.id);ls.set('m1pin',hh)}
     $('#lPin').value='';render()}
   else if(a==='role'){S.role=b.dataset.r;ls.set('m1role',S.role);render();scrollTo({top:0,behavior:'smooth'})}
-  else if(a==='out'){S.me=S.pinH=S.dirH=null;S.role='host';['m1me','m1pin','m1dir'].forEach(k=>ls.set(k,null));S.pick=null;render()}
+  else if(a==='out'){S.bar=false;S.me=S.pinH=S.dirH=null;S.role='host';['m1me','m1pin','m1dir'].forEach(k=>ls.set(k,null));S.pick=null;render()}
   else if(a==='setup'){const p=$('#sPin').value.trim();if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');const hh=await hash(p);await S.db.doc('config/main').set({dirHash:hh});S.dirH=hh;ls.set('m1dir',hh);toast('Paruošta! Dabar pridėk vedėjus.')}
   else if(a==='prev'||a==='next'){S.m.setMonth(S.m.getMonth()+(a==='next'?1:-1));renderCal()}
-  else if(a==='day'){const dd=b.dataset.d,hm=meH()&&!isDir();if(hm&&S.anchor&&!S.end&&dd>S.sel){S.end=dd;S.anchor=false}else{S.sel=dd;S.end=null;S.anchor=hm};render();if(innerWidth<860)$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='day'){const dd=b.dataset.d,hm=meH()&&!isDir();if(hm&&S.anchor&&!S.end&&dd>S.sel){S.end=dd;S.anchor=false}else{S.sel=dd;S.end=null;S.anchor=hm};S.bar=true;render()}
+  else if(a==='go'){S.bar=false;renderBar();$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
   else if(a==='ptab'){S.ptab=b.dataset.t;render()}
   else if(a==='clr'){S.end=null;S.anchor=true;render()}
   else if(a==='reqR')await submitRange();
