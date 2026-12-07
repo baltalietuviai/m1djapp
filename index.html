@@ -230,7 +230,8 @@ const bal=id=>{const mine=S.reqs.filter(r=>r.hostId===id&&r.type==='paid'&&r.dat
 const dow=d=>(parse(d).getDay()+6)%7;
 const showsOn=d=>S.shows.filter(s=>(s.days||[]).includes(dow(d))).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
 const works=(id,d)=>showsOn(d).some(s=>(s.hostIds||[]).includes(id));
-const nice=d=>{const x=parse(d);return x.getDate()+' '+MONG[x.getMonth()]+', '+DL[dow(d)]};
+const capM=m=>MONG[m][0].toUpperCase()+MONG[m].slice(1);
+const nice=d=>{const x=parse(d);return capM(x.getMonth())+' '+x.getDate()+', '+DL[dow(d)]};
 const tag=s=>`<span class="tag ${esc(s)}">${esc(STAT[s]||s)}</span>`;
 
 function render(){
@@ -261,7 +262,7 @@ function heroNow(){
 function renderLogin(){heroNow();
   const ph=host(S.pick),fresh=!!ph&&!ph.pinHash;
   $('#lPin').hidden=$('#lBtn').hidden=!ph;$('#lPin2').hidden=!fresh;
-  $('#lHelp').textContent=!ph?'Paspausk ant savo vardo.':fresh?voc(ph.name)+', čia pirmas kartas – sugalvok savo PIN (4–6 skaičiai) ir įvesk jį du kartus.':'Įvesk savo PIN kodą.';
+  $('#lHelp').textContent=!ph?'Paspausk ant savo vardo.':fresh?voc(ph.name)+', čia tavo pirmas kartas – sugalvok savo PIN (4–6 skaičiai) ir įvesk jį du kartus.':'Įvesk savo PIN kodą.';
   $('#lPin').placeholder=fresh?'Naujas PIN':'••••';$('#lBtn').textContent=fresh?'Sukurti PIN ir prisijungti →':'Į eterį →';
   $('#noHosts').hidden=S.hosts.length>0;
   $('#chips').innerHTML=S.hosts.map(h=>`<button class="${S.pick===h.id?'on':''}" data-act="pick" data-id="${esc(h.id)}">${esc(h.name)}</button>`).join('');
@@ -334,7 +335,7 @@ function rangePlan(me){
   return{ok,skip}}
 const voc=n=>{n=String(n||'').trim();return n.replace(/ius$/,'iau').replace(/as$/,'ai').replace(/ys$/,'y').replace(/is$/,'i').replace(/us$/,'au').replace(/ė$/,'e')};
 const plur=(n,a,b,c)=>{const t=n%100,u=n%10;return (t>10&&t<20)||u===0?c:u===1?a:b};
-const short=d=>{const x=parse(d);return x.getDate()+' '+MONG[x.getMonth()]};
+const short=d=>{const x=parse(d);return capM(x.getMonth())+' '+x.getDate()};
 function renderRange(me){
   const {ok,skip}=rangePlan(me),b=bal(me.id),all=rangeDays(S.sel,S.end).length;
   if(S.type==='paid'&&b.left<ok.length)S.type='unpaid';
