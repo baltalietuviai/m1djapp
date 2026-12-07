@@ -89,11 +89,12 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
   </div>
   <div class="card">
     <h3>Prisijunk</h3>
-    <p class="muted small" style="margin:4px 0 0">Pasirink save ir įvesk savo PIN kodą.</p>
+    <p class="muted small" style="margin:4px 0 0" id="lHelp">Paspausk ant savo vardo.</p>
     <div class="chips" id="chips"></div>
     <p id="noHosts" class="muted small" hidden>Vedėjų dar nėra.</p>
-    <input id="lPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
-    <button class="pri" data-act="login" style="width:100%;margin-top:10px">Į eterį →</button>
+    <input id="lPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off" hidden>
+    <input id="lPin2" type="password" inputmode="numeric" maxlength="6" placeholder="Pakartok PIN" autocomplete="off" style="margin-top:8px" hidden>
+    <button class="pri" data-act="login" id="lBtn" style="width:100%;margin-top:10px" hidden>Į eterį →</button>
   </div>
 </section>
 
@@ -249,8 +250,12 @@ function heroNow(){
   $('#lineup').innerHTML=sh.map(x=>`<div class="${x===cur?'live':t>=x.r[1]?'done':''}"><b>${esc(x.s.time)}</b><span>${esc(x.s.title)}<br><small>${hs(x)}${x.s.note?' · '+esc(x.s.note):''}</small></span></div>`).join('');
 }
 function renderLogin(){heroNow();
+  const ph=host(S.pick),fresh=!!ph&&!ph.pinHash;
+  $('#lPin').hidden=$('#lBtn').hidden=!ph;$('#lPin2').hidden=!fresh;
+  $('#lHelp').textContent=!ph?'Paspausk ant savo vardo.':fresh?ph.name+', čia pirmas kartas – sugalvok savo PIN (4–6 skaičiai) ir įvesk jį du kartus.':'Įvesk savo PIN kodą.';
+  $('#lPin').placeholder=fresh?'Naujas PIN':'••••';$('#lBtn').textContent=fresh?'Sukurti PIN ir prisijungti →':'Į eterį →';
   $('#noHosts').hidden=S.hosts.length>0;
-  $('#chips').innerHTML=S.hosts.map(h=>`<button class="${S.pick===h.id?'on':''}" data-act="pick" data-id="${esc(h.id)}">${esc(h.name)}${h.isPD?' (PD)':''}</button>`).join('');
+  $('#chips').innerHTML=S.hosts.map(h=>`<button class="${S.pick===h.id?'on':''}" data-act="pick" data-id="${esc(h.id)}">${esc(h.name)}</button>`).join('');
 }
 function mins(t){const m=String(t||'').match(/(\d{1,2})[:.](\d{2})\D+(\d{1,2})[:.](\d{2})/);return m?[+m[1]*60+ +m[2],+m[3]*60+ +m[4]]:null}
 function renderNow(){
@@ -328,6 +333,12 @@ document.addEventListener('click',async ev=>{
   if(a!=='del'&&a!=='delHost'&&a!=='delShow')S.confirm=null;
   try{
   if(a==='pick'){S.pick=id;renderLogin();$('#lPin').focus()}
+  else if(a==='login'&&host(S.pick)&&!host(S.pick).pinHash){const p=$('#lPin').value.trim(),p2=$('#lPin2').value.trim();
+    if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');if(p!==p2)return toast('PIN kodai nesutampa');
+    await load();const h=host(S.pick);if(!h)return;if(h.pinHash){render();return toast('Šiam vardui PIN jau sukurtas')}
+    const hh=await hash(p);await call({op:'update',col:'hosts',id:h.id,data:{pinHash:hh}});
+    S.me=h.id;S.pinH=hh;S.role=h.isPD?'pd':'host';ls.set('m1role',S.role);ls.set('m1me',h.id);ls.set('m1pin',hh);
+    $('#lPin').value=$('#lPin2').value='';toast('PIN sukurtas – įsimink jį!');await load()}
   else if(a==='login'){const p=$('#lPin').value.trim();if(!S.pick)return toast('Pasirink savo vardą');const hh=await hash(p);
     if(S.pick==='dir'){if(hh!==S.cfg.dirHash)return toast('Neteisingas PIN');S.dirH=hh;ls.set('m1dir',hh)}
     else{const h=host(S.pick);if(!h||hh!==h.pinHash)return toast('Neteisingas PIN');S.me=h.id;S.pinH=hh;S.role=h.isPD?'pd':'host';ls.set('m1role',S.role);ls.set('m1me',h.id);ls.set('m1pin',hh)}
@@ -351,7 +362,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='dirPin'){if(!isDir())return;const p=$('#newDir').value.trim();if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');const hh=await hash(p);await S.db.doc('config/main').set({dirHash:hh});S.dirH=hh;ls.set('m1dir',hh);$('#newDir').value='';toast('PIN pakeistas')}
   }catch(e){fail(e)}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lPin')document.querySelector('[data-act=login]').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lPin'||e.target.id==='lPin2'))document.querySelector('[data-act=login]').click()});
 
 S.db=DB;
 let busyL=false,again=false;
