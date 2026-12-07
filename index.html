@@ -28,7 +28,9 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.15)}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}.top h1 span{padding-left:10px;border-left:1px solid rgba(255,255,255,.4)}
-.lamp{display:inline-flex;align-items:center;gap:7px;border:2px solid #fff;color:#fff;font:800 13px/1 Archivo,sans-serif;padding:7px 10px;border-radius:8px;letter-spacing:.04em;animation:air 1.4s steps(1) infinite}
+.lamp{display:inline-flex;align-items:center;gap:7px;border:2px solid #fff;color:#fff;font:800 13px/1 Archivo,sans-serif;padding:7px 10px;border-radius:8px;letter-spacing:.04em;border-color:rgba(255,255,255,.45);opacity:.75}
+body.live .lamp{animation:air 1.4s steps(1) infinite;opacity:1}
+body:not(.live) .eq i{animation:none;height:6px;opacity:.5}
 .lamp::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 @keyframes air{0%{background:var(--red);border-color:var(--red);box-shadow:0 0 18px 2px rgba(255,45,58,.75)}50%{background:transparent;border-color:rgba(255,255,255,.55);box-shadow:none}}
 .top h1{font-size:20px;flex:1;display:flex;align-items:center;gap:10px}.lg{height:26px;width:auto;display:block}.top h1 small{font:600 13px Inter,sans-serif;opacity:.75;margin-left:8px}
@@ -80,7 +82,7 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 
 <section id="login" hidden>
   <div class="hero">
-    <img src="logo-w.png" alt="M1" class="big-lg"><span class="sign">ON AIR</span>
+    <img src="logo-w.png" alt="M1" class="big-lg"><br><span class="lamp">ON AIR</span>
     <h2 id="hT">M1 grafikas</h2>
     <p id="hS">Vedėjų grafikas, laisvos dienos ir atostogos</p>
     <div class="dial" aria-hidden="true"><svg id="dial"></svg></div>
@@ -261,7 +263,7 @@ function onAir(){
   return{live:sh.length>0,title:sh.map(x=>esc(x.s.title)).join(' / '),time:sh.length?esc(sh[0].s.time):'',names:ids.map(id=>esc(nm(id))).join(' ir ')};
 }
 function heroNow(){
-  const o=onAir();
+  const o=onAir();document.body.classList.toggle('live',o.live);
   if(o.live){$('#hT').innerHTML=o.title;$('#hS').innerHTML='Dabar eteryje · '+o.time+(o.names?' · '+o.names:'')}
   else{$('#hT').textContent='M1 grafikas';$('#hS').textContent='Šiuo metu tiesioginės laidos nėra'}
   $('#lineup').innerHTML='';
@@ -275,7 +277,7 @@ function renderLogin(){heroNow();
   $('#chips').innerHTML=S.hosts.map(h=>`<button class="${S.pick===h.id?'on':''}" data-act="pick" data-id="${esc(h.id)}">${esc(h.name)}</button>`).join('');
 }
 function renderNow(){
-  const o=onAir();
+  const o=onAir();document.body.classList.toggle('live',o.live);
   $('#now').innerHTML=o.live?`<span class="k"><i></i>DABAR ETERYJE · ${o.time}</span><h2>${o.title}</h2><span class="h">${o.names}</span>`:`<span class="k">ETERIS</span><h2>Šiuo metu tiesioginės laidos nėra</h2>`;
 }
 setInterval(()=>{if(!S.ready)return;if(!$('#main').hidden)renderNow();if(!$('#login').hidden)heroNow()},60000);
