@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>M1 grafikas</title>
-<meta name="theme-color" content="#1244ff"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-32.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="M1 grafikas"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Grafikas (demo)</title>
+<meta name="theme-color" content="#3b3f46"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Grafikas"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+
 <style>
 /* VOICE: studijos darbo lenta – trumpa, aiški, be puošmenų
    IDEA: eterio grafikas su raudona „ON AIR“ lempute
@@ -23,7 +23,27 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
 .muted{color:var(--mute)}.small{font-size:14px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style>
+/* DEMO išvaizda: be logotipo, sisteminiai šriftai, pilka paletė */
+:root{--blue:#3b3f46;--deep:#3b3f46;--red:#c0392b;--bg:light-dark(#fff,#1c1d20);--card:light-dark(#f4f4f5,#26282c);--ink:light-dark(#1f2124,#ececee);--mute:light-dark(#6b6f76,#9a9ea6);--line:light-dark(#dcdde0,#3a3d42)}
+*{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-stretch:normal!important;letter-spacing:normal!important;animation:none!important;text-shadow:none!important}
+h1,h2,h3{font-weight:600!important}
+.top{background:var(--bg)!important;color:var(--ink)!important;box-shadow:none!important;border-bottom:1px solid var(--line)}
+.top h1 span{border-left:0!important;padding-left:0!important}.top h1 small{color:var(--mute)}
+#out{color:var(--ink)!important;border-color:var(--line)!important}
+.role{background:var(--card)!important}.role button{color:var(--ink)!important}.role button.on{background:var(--ink)!important;color:var(--bg)!important}
+.hero{background:var(--card)!important;color:var(--ink)!important;clip-path:none!important;padding-bottom:110px!important}
+.hero::after,.now::after{display:none!important}
+.hero h2{font-size:clamp(26px,5vw,34px)!important}
+.lineup div{background:var(--bg)!important;border:1px solid var(--line)}.lineup div.live{background:var(--ink)!important;color:var(--bg)!important}
+.card{box-shadow:none!important;border-radius:10px!important}
+.now{background:var(--card)!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--line);border-radius:10px!important}
+.now .bar{background:var(--line)!important}.now .bar b{background:var(--ink)!important}
+.calc{box-shadow:none!important;border-radius:10px!important}.c{border-radius:6px!important}.panel{border-radius:10px!important}
+.c.td{background:var(--ink)!important;color:var(--bg)!important}
+.demo{display:inline-block;font-size:12px;border:1px dashed var(--mute);color:var(--mute);padding:2px 8px;border-radius:4px;margin-bottom:10px}
+</style>
+</head><body>
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.15)}
@@ -39,7 +59,7 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 #out{min-height:38px;padding:0 12px;font-size:14px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 @media(max-width:520px){.top h1 small{display:none}}
 </style>
-<header class="top"><div class="wrap"><span class="lamp">ON AIR</span><h1><img src="logo-w.png" alt="M1" class="lg"><span>Grafikas</span><small>106.8 FM</small></h1><span id="role" class="role" hidden></span><span id="who"></span><button id="out" data-act="out" hidden>Atsijungti</button></div></header>
+<header class="top"><div class="wrap"><h1><span>Vedėjų grafikas</span><small>demo versija</small></h1><span id="role" class="role" hidden></span><span id="who"></span><button id="out" data-act="out" hidden>Atsijungti</button></div></header>
 
 <style>
 .hero{background:linear-gradient(160deg,var(--blue) 40%,var(--deep));color:#fff;padding:clamp(28px,5vw,56px) max(4vw,14px) 140px;text-align:center;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);position:relative}
@@ -80,11 +100,12 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 
 <section id="login" hidden>
   <div class="hero">
-    <img src="logo-w.png" alt="M1" class="big-lg"><span class="sign">ON AIR</span>
+    
+    <span class="demo">DEMO · dar kuriama</span>
     <h2 id="hT">M1 grafikas</h2>
     <p id="hS">Vedėjų grafikas, laisvos dienos ir atostogos</p>
-    <div class="dial" aria-hidden="true"><svg id="dial"></svg></div>
-    <div class="eq" aria-hidden="true" id="eq"></div>
+    
+    
     <div class="lineup" id="lineup"></div>
   </div>
   <div class="card">
@@ -175,11 +196,6 @@ td.num{text-align:right;white-space:nowrap}
 <div id="toast" role="status"></div>
 
 <script>
-{const sv=document.getElementById('dial');let g='';const W=560,y=56;
-for(let f=88;f<=108;f+=.5){const x=12+(f-88)/20*(W-24),maj=f%2===0;g+=`<line x1="${x}" x2="${x}" y1="${maj?y-26:y-14}" y2="${y}" stroke="#fff" stroke-opacity="${maj?.9:.45}" stroke-width="${maj?2:1}"/>`;if(maj&&f%4===0)g+=`<text x="${x}" y="${y+22}" fill="#fff" fill-opacity=".7" font-size="13" text-anchor="middle" font-family="Inter">${f}</text>`}
-const nx=12+(106.8-88)/20*(W-24);g+=`<rect x="${nx-2}" y="4" width="4" height="62" rx="2" fill="#ff2d3a"/><circle cx="${nx}" cy="6" r="6" fill="#ff2d3a"/>`;
-sv.setAttribute('viewBox','0 0 '+W+' 86');sv.innerHTML=g;
-document.getElementById('eq').innerHTML=Array.from({length:22},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s;animation-duration:${.6+(i*53%50)/100}s"></i>`).join('')}
 
 {
 const $=s=>document.querySelector(s);
