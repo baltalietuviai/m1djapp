@@ -36,13 +36,14 @@ body.live .lgwrap .dot{background:var(--red);box-shadow:0 0 14px var(--red);anim
 body:not(.live) .eq i{animation:none;height:6px;opacity:.5}
 .lamp::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 @keyframes air{0%{background:var(--red);border-color:var(--red);box-shadow:0 0 18px 2px rgba(255,45,58,.75)}50%{background:transparent;border-color:rgba(255,255,255,.55);box-shadow:none}}
-.top h1{font-size:20px;flex:1;display:flex;align-items:center;gap:10px}.lg{height:26px;width:auto;display:block}.top h1 small{font:600 13px Inter,sans-serif;opacity:.75;margin-left:8px}
+.top h1{font-size:20px;flex:1;display:flex;align-items:center;gap:10px}.lg{height:26px;width:auto;display:block;flex:none}.top h1 span{white-space:nowrap}.top h1 small{font:600 13px Inter,sans-serif;opacity:.75;margin-left:8px}
 #who{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 
 .role{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}.role button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:14px}.role button.on{background:#fff;color:var(--blue)}
 @media(max-width:520px){#who{display:none}}
 #out{min-height:38px;padding:0 12px;font-size:14px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 @media(max-width:520px){.top h1 small{display:none}}
+@media(max-width:600px){.top .wrap{flex-wrap:wrap;gap:8px 10px;padding-top:10px;padding-bottom:10px}.top h1{font-size:18px}.role{order:5;width:100%}.role button{flex:1}.lamp{padding:6px 8px;font-size:12px}#out{min-height:34px;padding:0 10px;font-size:13px}}
 </style>
 <header class="top"><div class="wrap"><span class="lamp">ON AIR</span><h1><img src="logo-w.png" alt="M1" class="lg"><span>Grafikas</span><small>106.8 FM</small></h1><span id="role" class="role" hidden></span><span id="who"></span><button id="out" data-act="out" hidden>Atsijungti</button></div></header>
 
@@ -116,7 +117,7 @@ body:not(.live) .eq i{animation:none;height:6px;opacity:.5}
 .dh{font-size:13px;color:var(--blue);text-align:center;padding:4px 0;font-weight:600}
 .c{aspect-ratio:1/1;min-height:0;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:var(--card);border:2px solid transparent;border-radius:14px;font-weight:600;transition:transform .12s}.c:active{transform:scale(.94)}
 .c .n{font-size:15px}.c.past{opacity:.4}.c.td{background:var(--blue);color:#fff}.c.td .dots i{outline:1.5px solid #fff}
-.c.sel{border-color:var(--blue);background:var(--bg)}.c.full{background:light-dark(#ffd2cf,#4a1a1d)}.c.full.sel{border-color:var(--red)}
+.c.sel{border-color:var(--blue);background:var(--bg)}.c.full{background:light-dark(#ffd2cf,#4a1a1d)}.c.full.sel{border-color:var(--red)}.c.td.sel{background:var(--blue);color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
 .c.nw{opacity:.3;background:transparent}.c.rng{background:light-dark(#dbe3ff,#1b2a7a)}.c.rng.nw{opacity:.55}.c.re{border-color:var(--blue);background:var(--blue);color:#fff}
 .rhint{font-size:13px;color:var(--mute);margin-top:8px}
 
