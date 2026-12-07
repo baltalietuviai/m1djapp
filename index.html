@@ -117,6 +117,7 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 
 .dots{display:flex;gap:3px;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--wait)}.dots i.approved{background:var(--ok)}.dots i.me{box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend .sq::before{background:light-dark(#ffd2cf,#4a1a1d)!important;border-radius:3px!important;width:12px!important;height:12px!important;vertical-align:-2px}
 .legend .ring::before{background:transparent!important;box-shadow:0 0 0 2px var(--ink);width:7px;height:7px}
 .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--k)}
 </style>
@@ -137,7 +138,7 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
     <div class="calc">
       <div class="mhead"><button data-act="prev" aria-label="Ankstesnis mėnuo">‹</button><h2 id="mon"></h2><button data-act="next" aria-label="Kitas mėnuo">›</button></div>
       <div class="grid" id="grid"></div>
-      <div class="legend"><span style="--k:var(--wait)">laukia patvirtinimo</span><span style="--k:var(--ok)">patvirtinta</span><span class="ring">tavo prašymas</span><span style="--k:var(--line)">blyškios – tavo nedarbo dienos</span></div>
+      <div class="legend"><span style="--k:var(--wait)">laukia patvirtinimo</span><span style="--k:var(--ok)">patvirtinta</span><span class="ring">tavo prašymas</span><span class="sq">diena užimta</span><span style="--k:var(--line)">blyškios – tavo nedarbo dienos</span></div>
       <p class="rhint" id="rhint">Kelios dienos iš karto: paspausk pirmą dieną, tada paskutinę – kaip renkantis skrydžio datas.</p>
     </div>
     <style>
