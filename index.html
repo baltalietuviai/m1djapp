@@ -39,13 +39,13 @@ body:not(.live) .eq i{animation:none;height:6px;opacity:.5}
 .top h1{font-size:20px;flex:1;display:flex;align-items:center;gap:10px}.lg{height:26px;width:auto;display:block;flex:none}.top h1 span{white-space:nowrap}.top h1 small{font:600 13px Inter,sans-serif;opacity:.75;margin-left:8px}
 #who{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 
-.role{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}.role button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:14px}.role button.on{background:#fff;color:var(--blue)}
+.role{display:flex;max-width:420px;margin:16px auto 0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}.role button{flex:1;min-height:40px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:15px}.role button.on{background:var(--blue);color:#fff}
 @media(max-width:520px){#who{display:none}}
 #out{min-height:38px;padding:0 12px;font-size:14px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
 @media(max-width:520px){.top h1 small{display:none}}
-@media(max-width:600px){.top .wrap{flex-wrap:wrap;gap:8px 10px;padding-top:10px;padding-bottom:10px}.top h1{font-size:18px}.role{order:5;width:100%}.role button{flex:1}.lamp{padding:6px 8px;font-size:12px}#out{min-height:34px;padding:0 10px;font-size:13px}}
+@media(max-width:600px){.top .wrap{flex-wrap:wrap;gap:8px 10px;padding-top:10px;padding-bottom:10px}.top h1{font-size:18px}.lamp{padding:6px 8px;font-size:12px}#out{min-height:34px;padding:0 10px;font-size:13px}}
 </style>
-<header class="top"><div class="wrap"><span class="lamp">ON AIR</span><h1><img src="logo-w.png" alt="M1" class="lg"><span>Grafikas</span><small>106.8 FM</small></h1><span id="role" class="role" hidden></span><span id="who"></span><button id="out" data-act="out" hidden>Atsijungti</button></div></header>
+<header class="top"><div class="wrap"><span class="lamp">ON AIR</span><h1><img src="logo-w.png" alt="M1" class="lg"><span>Grafikas</span><small>106.8 FM</small></h1><span id="who"></span><button id="out" data-act="out" hidden>Atsijungti</button></div></header>
 
 <style>
 .hero{background:linear-gradient(160deg,var(--blue) 40%,var(--deep));color:#fff;padding:clamp(28px,5vw,56px) max(4vw,14px) 140px;text-align:center;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);position:relative}
@@ -138,6 +138,7 @@ body:not(.live) .eq i{animation:none;height:6px;opacity:.5}
 .calc{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(10,30,120,.07)}
 </style>
 <main id="main" class="wrap" hidden>
+  <div id="role" class="role" hidden></div>
   <div class="now" id="now"></div>
   <div class="bal" id="bal"></div>
   <div class="layout">
