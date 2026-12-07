@@ -30,6 +30,9 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}.top h1 span{padding-left:10px;border-left:1px solid rgba(255,255,255,.4)}
 .lamp{display:inline-flex;align-items:center;gap:7px;border:2px solid #fff;color:#fff;font:800 13px/1 Archivo,sans-serif;padding:7px 10px;border-radius:8px;letter-spacing:.04em;border-color:rgba(255,255,255,.45);opacity:.75}
 body.live .lamp{animation:air 1.4s steps(1) infinite;opacity:1}
+.lgwrap{position:relative;display:inline-block}.lgwrap .dot{position:absolute;top:-4px;right:-18px;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.35)}
+body.live .lgwrap .dot{background:var(--red);box-shadow:0 0 14px var(--red);animation:dotb 1.4s steps(1) infinite}
+@keyframes dotb{50%{opacity:.15;box-shadow:none}}
 body:not(.live) .eq i{animation:none;height:6px;opacity:.5}
 .lamp::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 @keyframes air{0%{background:var(--red);border-color:var(--red);box-shadow:0 0 18px 2px rgba(255,45,58,.75)}50%{background:transparent;border-color:rgba(255,255,255,.55);box-shadow:none}}
@@ -82,7 +85,7 @@ body:not(.live) .eq i{animation:none;height:6px;opacity:.5}
 
 <section id="login" hidden>
   <div class="hero">
-    <img src="logo-w.png" alt="M1" class="big-lg"><br><span class="lamp">ON AIR</span>
+    <span class="lgwrap"><img src="logo-w.png" alt="M1" class="big-lg"><i class="dot" aria-hidden="true"></i></span>
     <h2 id="hT">M1 grafikas</h2>
     <p id="hS">Vedėjų grafikas, laisvos dienos ir atostogos</p>
     <div class="dial" aria-hidden="true"><svg id="dial"></svg></div>
