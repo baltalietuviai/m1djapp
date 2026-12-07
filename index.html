@@ -249,31 +249,25 @@ function render(){
   if(!$('#main').hidden){renderNow();renderBal(me,dir);renderCal();renderDay(me,dir);renderMine(me)}
   if(dir)renderDir();
 }
-function heroNow(){
+function onAir(){
   const n=new Date(),t=n.getHours()*60+n.getMinutes(),d=ymd(n),off=onDay(d).map(r=>r.hostId);
-  const sh=showsOn(d).map(s=>({s,r:mins(s.time)})).filter(x=>x.r);
-  const hs=x=>(x.s.hostIds||[]).filter(id=>!off.includes(id)).map(id=>esc(nm(id))).join(' ir ')||'—';
-  const cur=sh.find(x=>t>=x.r[0]&&t<x.r[1]),nxt=sh.find(x=>x.r[0]>t);
-  if(cur){$('#hT').textContent=cur.s.title;$('#hS').innerHTML=esc(cur.s.time)+' · '+hs(cur)}
-  else if(nxt){$('#hT').textContent='Toliau: '+nxt.s.title;$('#hS').innerHTML=esc(nxt.s.time)+' · '+hs(nxt)}
-  else{$('#hT').textContent='Eteris tęsiasi';$('#hS').textContent='Šiandienos laidos baigėsi'}
-  $('#lineup').innerHTML=sh.map(x=>`<div class="${x===cur?'live':t>=x.r[1]?'done':''}"><b>${esc(x.s.time)}</b><span>${esc(x.s.title)}<br><small>${hs(x)}${x.s.note?' · '+esc(x.s.note):''}</small></span></div>`).join('');
+  const sh=showsOn(d).map(s=>({s,r:mins(s.time)})).filter(x=>x.r&&t>=x.r[0]&&t<x.r[1]);
+  const ids=[];
+  for(const x of sh){
+    const shifts={};String(x.s.note||'').replace(/([A-ZĄČĘĖĮŠŲŪŽ][a-ząčęėįšųūž]+)\s+(\d{1,2})(?::(\d{2}))?\s*[–-]\s*(\d{1,2})(?::(\d{2}))?/g,(m,nmx,h1,m1,h2,m2)=>{shifts[nmx]=[+h1*60+(+m1||0),+h2*60+(+m2||0)]});
+    for(const id of x.s.hostIds||[]){if(off.includes(id)||ids.includes(id))continue;const sf=shifts[nm(id)];if(sf&&!(t>=sf[0]&&t<sf[1]))continue;ids.push(id)}
+  }
+  return{live:sh.length>0,names:ids.map(id=>esc(nm(id))).join(' ir ')};
 }
-function renderLogin(){heroNow();
-  const ph=host(S.pick),fresh=!!ph&&!ph.pinHash;
-  $('#lPin').hidden=$('#lBtn').hidden=!ph;$('#lPin2').hidden=!fresh;
-  $('#lHelp').textContent=!ph?'Paspausk ant savo vardo.':fresh?voc(ph.name)+', čia tavo pirmas kartas – sugalvok savo PIN (4–6 skaičiai) ir įvesk jį du kartus.':'Įvesk savo PIN kodą.';
-  $('#lPin').placeholder=fresh?'Naujas PIN':'••••';$('#lBtn').textContent=fresh?'Sukurti PIN ir prisijungti →':'Į eterį →';
-  $('#noHosts').hidden=S.hosts.length>0;
-  $('#chips').innerHTML=S.hosts.map(h=>`<button class="${S.pick===h.id?'on':''}" data-act="pick" data-id="${esc(h.id)}">${esc(h.name)}</button>`).join('');
+function heroNow(){
+  const o=onAir();
+  if(o.live&&o.names){$('#hT').innerHTML=o.names;$('#hS').textContent='Dabar eteryje'}
+  else{$('#hT').textContent='M1 grafikas';$('#hS').textContent='Šiuo metu tiesioginės laidos nėra'}
+  $('#lineup').innerHTML='';
 }
-function mins(t){const m=String(t||'').match(/(\d{1,2})[:.](\d{2})\D+(\d{1,2})[:.](\d{2})/);return m?[+m[1]*60+ +m[2],+m[3]*60+ +m[4]]:null}
 function renderNow(){
-  const n=new Date(),t=n.getHours()*60+n.getMinutes(),d=ymd(n),sh=showsOn(d).map(s=>({s,r:mins(s.time)})).filter(x=>x.r);
-  const cur=sh.find(x=>t>=x.r[0]&&t<x.r[1]),nxt=sh.find(x=>x.r[0]>t),off=onDay(d).map(r=>r.hostId);
-  const hs=x=>(x.s.hostIds||[]).filter(id=>!off.includes(id)).map(id=>esc(nm(id))).join(' ir ')||'—';
-  $('#now').innerHTML=cur?`<span class="k"><i></i>DABAR ETERYJE · ${esc(cur.s.time)}</span><h2>${esc(cur.s.title)}</h2><span class="h">${hs(cur)}</span><span class="bar"><b style="width:${Math.round((t-cur.r[0])/(cur.r[1]-cur.r[0])*100)}%"></b></span>${nxt?`<span class="nx">Toliau ${esc(nxt.s.time.split(/[–-]/)[0])}: ${esc(nxt.s.title)}</span>`:''}`
-   :`<span class="k">ETERIS</span><h2>${nxt?esc(nxt.s.title)+' – '+esc(nxt.s.time.split(/[–-]/)[0]):'Šiandien laidos baigėsi'}</h2><span class="h">${nxt?'Kita laida: '+hs(nxt):'Gražaus vakaro!'}</span>`;
+  const o=onAir();
+  $('#now').innerHTML=o.live&&o.names?`<span class="k"><i></i>DABAR ETERYJE</span><h2>${o.names}</h2>`:`<span class="k">ETERIS</span><h2>Šiuo metu tiesioginės laidos nėra</h2>`;
 }
 setInterval(()=>{if(!S.ready)return;if(!$('#main').hidden)renderNow();if(!$('#login').hidden)heroNow()},60000);
 function renderBal(me,dir){
