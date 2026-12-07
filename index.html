@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M1 grafikas</title>
+<meta name="theme-color" content="#1244ff"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="M1 grafikas"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: studijos darbo lenta – trumpa, aiški, be puošmenų
+   IDEA: eterio grafikas su raudona „ON AIR“ lempute
+   PICTURE: mėnesio kalendorius viršuje – pats įrankis
+   COLOUR and TYPE: balta / anglis, signalinė raudona, žalia patvirtinta, gintarinė laukia; Archivo + Inter
+   LAYOUT: viena kolona iki 1100px, kalendorius + dienos skydelis greta virš 860px */
+:root{color-scheme:light dark;--blue:#1244ff;--deep:#0a2bb8;--bg:light-dark(#fff,#070d2e);--card:light-dark(#eef2ff,#101a4d);--ink:light-dark(#0a1440,#eef2ff);--mute:light-dark(#4d5a8a,#a5b2e6);--line:light-dark(#d6deff,#24307a);--red:#ff2d3a;--ok:light-dark(#0f8a5f,#3fe0a0);--wait:light-dark(#b26b00,#ffc247)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;line-height:1.05;margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.no{color:var(--red);border-color:var(--red)}
+input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.muted{color:var(--mute)}.small{font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}.top h1 span{padding-left:10px;border-left:1px solid rgba(255,255,255,.4)}
+.lamp{display:inline-flex;align-items:center;gap:7px;border:2px solid #fff;color:#fff;font:800 13px/1 Archivo,sans-serif;padding:7px 10px;border-radius:8px;letter-spacing:.04em;animation:air 1.4s steps(1) infinite}
+.lamp::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+@keyframes air{0%{background:var(--red);border-color:var(--red);box-shadow:0 0 18px 2px rgba(255,45,58,.75)}50%{background:transparent;border-color:rgba(255,255,255,.55);box-shadow:none}}
+.top h1{font-size:20px;flex:1;display:flex;align-items:center;gap:10px}.lg{height:26px;width:auto;display:block}.top h1 small{font:600 13px Inter,sans-serif;opacity:.75;margin-left:8px}
+#who{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+
+.role{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}.role button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#fff;font-size:14px}.role button.on{background:#fff;color:var(--blue)}
+@media(max-width:520px){#who{display:none}}
+#out{min-height:38px;padding:0 12px;font-size:14px;background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+@media(max-width:520px){.top h1 small{display:none}}
+</style>
+<header class="top"><div class="wrap"><span class="lamp">ON AIR</span><h1><img src="logo-w.png" alt="M1" class="lg"><span>Grafikas</span><small>106.8 FM</small></h1><span id="role" class="role" hidden></span><span id="who"></span><button id="out" data-act="out" hidden>Atsijungti</button></div></header>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--blue) 40%,var(--deep));color:#fff;padding:clamp(28px,5vw,56px) max(4vw,14px) 140px;text-align:center;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 82%,0 100%);position:relative}
+.hero .big-lg{height:clamp(70px,14vw,110px);display:block;margin:0 auto 22px}
+.hero::after{content:"";position:absolute;right:-60px;top:-40px;width:340px;height:340px;background:url(logo-w.png) center/contain no-repeat;opacity:.07;pointer-events:none}
+.hero h2{font-size:clamp(34px,7vw,52px);line-height:1.02;text-wrap:balance;margin:18px 0 6px}
+.hero p{opacity:.85;margin:0}
+.sign{display:inline-block;font:800 clamp(26px,6vw,40px)/1 Archivo,sans-serif;letter-spacing:.06em;padding:14px 26px;border-radius:14px;border:3px solid #fff;animation:air 1.4s steps(1) infinite}
+.dial{max-width:560px;margin:26px auto 0;height:86px;position:relative}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:34px;margin-top:14px}
+.eq i{width:6px;border-radius:3px;background:#fff;opacity:.85;animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{height:6px}to{height:34px}}
+.lineup{max-width:520px;margin:22px auto 0;display:grid;gap:6px;text-align:left}
+.lineup div{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.08)}
+.lineup div.live{background:#fff;color:var(--blue)}.lineup div.done{opacity:.45}
+.lineup b{white-space:nowrap;min-width:6.6em;font-variant-numeric:tabular-nums}.lineup span{flex:1}.lineup small{opacity:.8;font-size:13px}
+.card{position:relative;max-width:520px;margin:-90px auto 48px;background:var(--bg);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(10,20,80,.25);border:1px solid var(--line)}
+.card h3{font-size:22px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:14px 0}
+.chips button{border-radius:999px;border-color:var(--line);background:var(--card)}
+.chips button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chips button.pd{grid-column:1/-1;background:transparent;border-style:dashed}
+.chips button.pd.on{background:var(--ink);color:var(--bg);border-style:solid}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
+#lPin{font-size:22px;letter-spacing:.4em;text-align:center}
+#load{text-align:center;padding:60px 16px}
+.box{max-width:460px;margin:40px auto;padding:0 16px}.box h2{font-size:30px;margin-bottom:8px}
+</style>
+<p id="load" class="muted">Kraunamas grafikas…</p>
+
+<section id="setup" class="box" hidden>
+  <h2>Pirmas paleidimas</h2>
+  <div id="setupOwner"><p class="muted">Sukurk direktoriaus PIN kodą (4–6 skaičiai).</p>
+  <div class="row"><input id="sPin" inputmode="numeric" maxlength="6" placeholder="PIN" autocomplete="off"><button class="pri" data-act="setup">Sukurti</button></div></div>
+  <p id="setupOther" class="muted">Grafikas dar neparuoštas. Palauk, kol Gustas jį sukonfigūruos.</p>
+</section>
+
+<section id="login" hidden>
+  <div class="hero">
+    <img src="logo-w.png" alt="M1" class="big-lg"><span class="sign">ON AIR</span>
+    <h2 id="hT">M1 grafikas</h2>
+    <p id="hS">Vedėjų grafikas, laisvos dienos ir atostogos</p>
+    <div class="dial" aria-hidden="true"><svg id="dial"></svg></div>
+    <div class="eq" aria-hidden="true" id="eq"></div>
+    <div class="lineup" id="lineup"></div>
+  </div>
+  <div class="card">
+    <h3>Prisijunk</h3>
+    <p class="muted small" style="margin:4px 0 0">Pasirink save ir įvesk savo PIN kodą.</p>
+    <div class="chips" id="chips"></div>
+    <p id="noHosts" class="muted small" hidden>Vedėjų dar nėra.</p>
+    <input id="lPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
+    <button class="pri" data-act="login" style="width:100%;margin-top:10px">Į eterį →</button>
+  </div>
+</section>
+
+<style>
+.bal{color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:18px 4px}
+.bal .big{color:var(--blue);font:800 clamp(30px,6vw,44px)/1 Archivo,sans-serif;white-space:nowrap}
+.meter{flex:1 1 220px;height:12px;border-radius:6px;background:var(--card);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}.meter .u{background:var(--blue)}.meter .w{background:var(--wait)}
+.layout{display:grid;gap:24px;padding:20px 0 32px}
+@media(min-width:860px){.layout{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.mhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}.mhead h2{flex:1;font-size:26px}
+.mhead button{color:var(--blue);width:44px;padding:0;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dh{font-size:13px;color:var(--blue);text-align:center;padding:4px 0;font-weight:600}
+.c{aspect-ratio:1/1;min-height:0;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:var(--card);border:2px solid transparent;border-radius:14px;font-weight:600;transition:transform .12s}.c:active{transform:scale(.94)}
+.c .n{font-size:15px}.c.past{opacity:.4}.c.td{background:var(--blue);color:#fff}.c.td .dots i{outline:1.5px solid #fff}
+.c.sel{border-color:var(--blue);background:var(--bg)}.c.full{background:light-dark(#fde3e1,#3a1614)}
+.c.nw{opacity:.3;background:transparent}.c.mine{box-shadow:inset 0 0 0 2px var(--wait)}
+.dots{display:flex;gap:3px;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--wait)}.dots i.approved{background:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--k)}
+</style>
+<style>
+.now{margin-top:18px;border-radius:20px;background:linear-gradient(135deg,var(--blue),var(--deep));color:#fff;padding:20px 22px;display:grid;gap:4px;position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(18,68,255,.28)}
+.now::after{content:"";position:absolute;right:-30px;bottom:-30px;width:190px;height:130px;background:url(logo-w.png) center/contain no-repeat;opacity:.12}
+.now .k{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;opacity:.9}
+.now .k i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:air 1.4s steps(1) infinite}
+.now h2{font-size:clamp(26px,5vw,36px)}.now .h{opacity:.9}
+.now .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin-top:10px;overflow:hidden;max-width:520px}.now .bar b{display:block;height:100%;background:#fff;border-radius:3px}
+.now .nx{font-size:14px;opacity:.8;margin-top:6px}
+.calc{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(10,30,120,.07)}
+</style>
+<main id="main" class="wrap" hidden>
+  <div class="now" id="now"></div>
+  <div class="bal" id="bal"></div>
+  <div class="layout">
+    <div class="calc">
+      <div class="mhead"><button data-act="prev" aria-label="Ankstesnis mėnuo">‹</button><h2 id="mon"></h2><button data-act="next" aria-label="Kitas mėnuo">›</button></div>
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span style="--k:var(--wait)">laukia patvirtinimo</span><span style="--k:var(--ok)">patvirtinta</span><span style="--k:var(--red)">diena pilna (2/2)</span><span style="--k:var(--line)">blyškios – tavo nedarbo dienos</span></div>
+    </div>
+    <style>
+    .panel{background:var(--card);border-radius:20px;padding:20px}
+    .panel h3{font-size:22px;margin-bottom:2px}
+    .lbl{font-size:13px;font-weight:600;color:var(--mute);margin:16px 0 6px}
+    .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+    .li .t{font-weight:600;white-space:nowrap;min-width:3.2em}.li .f{flex:1 1 140px}
+    .tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:20px;white-space:nowrap;background:var(--bg)}
+    .tag.pending{color:var(--wait)}.tag.approved{color:var(--ok)}.tag.rejected{color:var(--red)}
+    .off{text-decoration:line-through;color:var(--mute)}
+    .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg button.on{background:var(--ink);color:var(--bg)}
+    .note{border-left:3px solid var(--red);padding:8px 12px;background:var(--bg);border-radius:0 8px 8px 0;margin-top:12px}
+    </style>
+    <aside class="panel" id="day"></aside>
+  </div>
+  <section id="mineWrap" style="padding-bottom:32px"><h2 style="font-size:24px;margin-bottom:6px">Mano prašymai</h2><div id="mine"></div></section>
+</main>
+
+<style>
+#dir{border-top:6px solid var(--blue);padding:28px max(4vw,14px) 48px;max-width:1100px;margin:0 auto}
+#dir h2{font-size:28px;margin-bottom:4px}#dir h3{font-size:20px;margin:28px 0 8px}
+.form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:10px}
+.days{display:flex;flex-wrap:wrap;gap:6px}.days label{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.days input{width:auto;min-height:0}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mute)}
+td.num{text-align:right;white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:9;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+</style>
+<section id="dir" hidden>
+  <h2>Arnoldo (PD) pultas</h2><p class="muted">Tvirtink ir atmesk vedėjų prašymus. Vedėjus ir laidas tvarko Gustas.</p>
+  <h3>Laukia sprendimo</h3><div id="pend"></div>
+  <h3>Vedėjai ir atostoginiai <span class="muted small" id="yr"></span></h3>
+  <table class="stack"><thead><tr><th>Vardas</th><th>Dirba</th><th>Panaudota</th><th>Laukia</th><th>Liko</th></tr></thead><tbody id="hostT"></tbody></table>
+  <h3>Laidų tvarkaraštis</h3><div id="showL"></div>
+</section>
+<div id="toast" role="status"></div>
+
+<script>
+{const sv=document.getElementById('dial');let g='';const W=560,y=56;
+for(let f=88;f<=108;f+=.5){const x=12+(f-88)/20*(W-24),maj=f%2===0;g+=`<line x1="${x}" x2="${x}" y1="${maj?y-26:y-14}" y2="${y}" stroke="#fff" stroke-opacity="${maj?.9:.45}" stroke-width="${maj?2:1}"/>`;if(maj&&f%4===0)g+=`<text x="${x}" y="${y+22}" fill="#fff" fill-opacity=".7" font-size="13" text-anchor="middle" font-family="Inter">${f}</text>`}
+const nx=12+(106.8-88)/20*(W-24);g+=`<rect x="${nx-2}" y="4" width="4" height="62" rx="2" fill="#ff2d3a"/><circle cx="${nx}" cy="6" r="6" fill="#ff2d3a"/>`;
+sv.setAttribute('viewBox','0 0 '+W+' 86');sv.innerHTML=g;
+document.getElementById('eq').innerHTML=Array.from({length:22},(_,i)=>`<i style="animation-delay:${(i*137%900)/1000}s;animation-duration:${.6+(i*53%50)/100}s"></i>`).join('')}
+
+{
+const $=s=>document.querySelector(s);
+const API='https://script.google.com/macros/s/AKfycbxl6ykDfcypzAFAnaz6_levdEKh9auuw1LZbzzh92ElToq2ERAiKnVpVKHK8oD7gyr3/exec';
+const call=async body=>{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(j.error)throw new Error(j.error);return j};
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const mk=p=>{const[col,id]=p.split('/');return{
+  set:async d=>{await call({op:'set',col,id,data:d});load()},
+  update:async d=>{await call({op:'update',col,id,data:d});load()},
+  delete:async()=>{await call({op:'delete',col,id});load()}}};
+const DB={doc:mk,collection:c=>({doc:id=>mk(c+'/'+(id||rid()))})};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MON=['Sausis','Vasaris','Kovas','Balandis','Gegužė','Birželis','Liepa','Rugpjūtis','Rugsėjis','Spalis','Lapkritis','Gruodis'];
+const MONG=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+const DS=['Pr','An','Tr','Kt','Pn','Št','Sk'];
+const DL=['pirmadienis','antradienis','trečiadienis','ketvirtadienis','penktadienis','šeštadienis','sekmadienis'];
+const STAT={pending:'Laukia',approved:'Patvirtinta',rejected:'Atmesta'};
+const TYPE={paid:'Apmokamos',unpaid:'Neapmokamos'};
+const LIMIT=2,today=ymd(new Date()),year=String(new Date().getFullYear());
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const tab=Math.random().toString(36).slice(2);
+const S={db:null,user:null,owner:false,ready:false,cfg:{},hosts:[],shows:[],reqs:[],me:ls.get('m1me'),role:ls.get('m1role')||'host',pinH:ls.get('m1pin'),dirH:ls.get('m1dir'),pick:null,m:new Date(),sel:today,type:'paid',busy:false,confirm:null};
+S.m.setDate(1);
+const hash=async p=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('m1grafikas:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)};
+const fail=e=>{toast('Nepavyko išsaugoti – patikrink internetą ir bandyk dar kartą');console.warn(e)};
+const host=id=>S.hosts.find(h=>h.id===id);
+const nm=id=>host(id)?.name||'Ištrintas vedėjas';
+const isPD=()=>!!meH()?.isPD;
+const isDir=()=>(isPD()&&S.role==='pd')||!!(S.cfg&&S.dirH&&S.dirH===S.cfg.dirHash);
+const meH=()=>{const h=host(S.me);return h&&S.pinH===h.pinHash?h:null};
+const allow=h=>h&&h.kind==='weekend'?4:10;
+const active=r=>r.status==='pending'||r.status==='approved';
+const onDay=d=>S.reqs.filter(r=>r.date===d&&active(r));
+const bal=id=>{const mine=S.reqs.filter(r=>r.hostId===id&&r.type==='paid'&&r.date.startsWith(year));const used=mine.filter(r=>r.status==='approved').length,wait=mine.filter(r=>r.status==='pending').length,all=allow(host(id));return{all,used,wait,left:all-used-wait}};
+const dow=d=>(parse(d).getDay()+6)%7;
+const showsOn=d=>S.shows.filter(s=>(s.days||[]).includes(dow(d))).sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+const works=(id,d)=>showsOn(d).some(s=>(s.hostIds||[]).includes(id));
+const nice=d=>{const x=parse(d);return x.getDate()+' '+MONG[x.getMonth()]+', '+DL[dow(d)]};
+const tag=s=>`<span class="tag ${esc(s)}">${esc(STAT[s]||s)}</span>`;
+
+function render(){
+  if(!S.ready)return;
+  const me0=meH(),dir=isDir(),need=false,me=dir&&isPD()?null:me0;
+  $('#role').hidden=!isPD();$('#role').innerHTML=`<button class="${S.role!=='pd'?'on':''}" data-act="role" data-r="host">Vedėjas</button><button class="${S.role==='pd'?'on':''}" data-act="role" data-r="pd">PD</button>`;
+  $('#load').hidden=true;
+  $('#who').textContent=me0?me0.name:dir?'PD':'';
+  $('#out').hidden=!(dir||me0);
+  $('#setup').hidden=!need;$('#setupOwner').hidden=!S.owner;$('#setupOther').hidden=S.owner;
+  $('#login').hidden=need||dir||!!me0;document.body.classList.toggle('in',!$('#login').hidden);
+  $('#main').hidden=need||!(dir||me0);
+  $('#dir').hidden=need||!dir;
+  if(!$('#login').hidden)renderLogin();
+  if(!$('#main').hidden){renderNow();renderBal(me,dir);renderCal();renderDay(me,dir);renderMine(me)}
+  if(dir)renderDir();
+}
+function heroNow(){
+  const n=new Date(),t=n.getHours()*60+n.getMinutes(),d=ymd(n),off=onDay(d).map(r=>r.hostId);
+  const sh=showsOn(d).map(s=>({s,r:mins(s.time)})).filter(x=>x.r);
+  const hs=x=>(x.s.hostIds||[]).filter(id=>!off.includes(id)).map(id=>esc(nm(id))).join(' ir ')||'—';
+  const cur=sh.find(x=>t>=x.r[0]&&t<x.r[1]),nxt=sh.find(x=>x.r[0]>t);
+  if(cur){$('#hT').textContent=cur.s.title;$('#hS').innerHTML=esc(cur.s.time)+' · '+hs(cur)}
+  else if(nxt){$('#hT').textContent='Toliau: '+nxt.s.title;$('#hS').innerHTML=esc(nxt.s.time)+' · '+hs(nxt)}
+  else{$('#hT').textContent='Eteris tęsiasi';$('#hS').textContent='Šiandienos laidos baigėsi'}
+  $('#lineup').innerHTML=sh.map(x=>`<div class="${x===cur?'live':t>=x.r[1]?'done':''}"><b>${esc(x.s.time)}</b><span>${esc(x.s.title)}<br><small>${hs(x)}${x.s.note?' · '+esc(x.s.note):''}</small></span></div>`).join('');
+}
+function renderLogin(){heroNow();
+  $('#noHosts').hidden=S.hosts.length>0;
+  $('#chips').innerHTML=S.hosts.map(h=>`<button class="${S.pick===h.id?'on':''}" data-act="pick" data-id="${esc(h.id)}">${esc(h.name)}${h.isPD?' (PD)':''}</button>`).join('');
+}
+function mins(t){const m=String(t||'').match(/(\d{1,2})[:.](\d{2})\D+(\d{1,2})[:.](\d{2})/);return m?[+m[1]*60+ +m[2],+m[3]*60+ +m[4]]:null}
+function renderNow(){
+  const n=new Date(),t=n.getHours()*60+n.getMinutes(),d=ymd(n),sh=showsOn(d).map(s=>({s,r:mins(s.time)})).filter(x=>x.r);
+  const cur=sh.find(x=>t>=x.r[0]&&t<x.r[1]),nxt=sh.find(x=>x.r[0]>t),off=onDay(d).map(r=>r.hostId);
+  const hs=x=>(x.s.hostIds||[]).filter(id=>!off.includes(id)).map(id=>esc(nm(id))).join(' ir ')||'—';
+  $('#now').innerHTML=cur?`<span class="k"><i></i>DABAR ETERYJE · ${esc(cur.s.time)}</span><h2>${esc(cur.s.title)}</h2><span class="h">${hs(cur)}</span><span class="bar"><b style="width:${Math.round((t-cur.r[0])/(cur.r[1]-cur.r[0])*100)}%"></b></span>${nxt?`<span class="nx">Toliau ${esc(nxt.s.time.split(/[–-]/)[0])}: ${esc(nxt.s.title)}</span>`:''}`
+   :`<span class="k">ETERIS</span><h2>${nxt?esc(nxt.s.title)+' – '+esc(nxt.s.time.split(/[–-]/)[0]):'Šiandien laidos baigėsi'}</h2><span class="h">${nxt?'Kita laida: '+hs(nxt):'Gražaus vakaro!'}</span>`;
+}
+setInterval(()=>{if(!S.ready)return;if(!$('#main').hidden)renderNow();if(!$('#login').hidden)heroNow()},60000);
+function renderBal(me,dir){
+  if(dir&&!me){const p=S.reqs.filter(r=>r.status==='pending').length;$('#bal').innerHTML=`<span class="big">${p}</span><span class="muted">prašym${p===1?'as laukia':'ai laukia'} tavo sprendimo</span>`;return}
+  const b=bal(me.id);
+  $('#bal').innerHTML=`<span class="big">${b.left} d.</span><span class="muted">liko apmokamų atostogų ${year} m. iš ${b.all}${b.wait?` · ${b.wait} laukia`:''}</span><span class="meter" aria-hidden="true"><i class="u" style="width:${b.used/b.all*100}%"></i><i class="w" style="width:${b.wait/b.all*100}%"></i></span>`;
+}
+function renderCal(){
+  const y=S.m.getFullYear(),m=S.m.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+  $('#mon').textContent=MON[m]+' '+y;
+  let h=DS.map(d=>`<div class="dh">${d}</div>`).join('')+'<div></div>'.repeat(first);
+  for(let i=1;i<=n;i++){const d=y+'-'+pad(m+1)+'-'+pad(i),rs=onDay(d);
+    const c=['c',d===today&&'td',d===S.sel&&'sel',rs.length>=LIMIT&&'full',rs.some(r=>r.hostId===S.me)&&'mine',meH()&&!isDir()&&!works(S.me,d)&&'nw',d<today&&'past'].filter(Boolean).join(' ');
+    h+=`<button class="${c}" data-act="day" data-d="${d}" aria-label="${esc(nice(d))}, nebus ${rs.length}"><span class="n">${i}</span><span class="dots">${rs.map(r=>`<i class="${esc(r.status)}"></i>`).join('')}</span></button>`}
+  $('#grid').innerHTML=h;
+}
+function renderDay(me,dir){
+  const d=S.sel,rs=S.reqs.filter(r=>r.date===d),act=rs.filter(active),offIds=act.map(r=>r.hostId),sh=showsOn(d);
+  let h=`<h3>${esc(nice(d))}</h3><p class="muted small">${act.length}/${LIMIT} vedėjai pasižymėję nebūti</p>`;
+  h+=`<p class="lbl">Laidos</p>`+(sh.length?sh.map(s=>`<div class="li"><span class="t">${esc(s.time)}</span><span class="f"><b>${esc(s.title)}</b><br><span class="small">${(s.hostIds||[]).map(id=>`<span class="${offIds.includes(id)?'off':''}">${esc(nm(id))}</span>`).join(', ')||'<span class="muted">vedėjai nepriskirti</span>'}</span>${s.note?`<br><span class="small muted">${esc(s.note)}</span>`:''}</span></div>`).join(''):`<p class="muted small">Šiai dienai laidų tvarkaraštyje nėra.</p>`);
+  h+=`<p class="lbl">Nebus</p>`+(rs.length?rs.map(r=>`<div class="li"><span class="f"><b>${esc(nm(r.hostId))}</b> <span class="muted small">· ${esc(TYPE[r.type]||'')}</span>${r.note?`<br><span class="small muted">${esc(r.note)}</span>`:''}</span>${tag(r.status)}${dir&&r.status==='pending'?`<button class="ok" data-act="ap" data-id="${esc(r.id)}">Patvirtinti</button><button class="no" data-act="rj" data-id="${esc(r.id)}">Atmesti</button>`:''}${dir&&r.status==='approved'?`<button class="no" data-act="del" data-id="${esc(r.id)}">${S.confirm===r.id?'Tikrai?':'Panaikinti'}</button>`:''}${me&&r.hostId===me.id&&r.status==='pending'?`<button data-act="del" data-id="${esc(r.id)}">${S.confirm===r.id?'Tikrai?':'Atšaukti'}</button>`:''}</div>`).join(''):`<p class="muted small">Visi dirba.</p>`);
+  if(me){
+    const own=act.some(r=>r.hostId===me.id),b=bal(me.id);
+    if(d<today)h+=`<div class="note small">Praėjusiai dienai prašymo pateikti negalima.</div>`;
+    else if(!works(me.id,d))h+=`<div class="note small">Šią dieną tu neturi laidos, todėl prašyti laisvos dienos negali.</div>`;
+    else if(own)h+=`<div class="note small">Šiai dienai tavo prašymas jau pateiktas.</div>`;
+    else if(act.length>=LIMIT)h+=`<div class="note small"><b>Diena pilna.</b> Šią dieną jau nebus ${LIMIT} vedėjai – pasirink kitą dieną.</div>`;
+    else{if(S.type==='paid'&&b.left<1)S.type='unpaid';
+      h+=`<p class="lbl">Noriu nebūti šią dieną</p><div class="seg"><button class="${S.type==='paid'?'on':''}" data-act="type" data-t="paid" ${b.left<1?'disabled':''}>Apmokamos (${b.left})</button><button class="${S.type==='unpaid'?'on':''}" data-act="type" data-t="unpaid">Neapmokamos</button></div><input id="note" maxlength="200" placeholder="Pastaba (nebūtina)" style="margin-top:8px"><button class="pri" data-act="req" style="width:100%;margin-top:8px" ${S.busy?'disabled':''}>Pateikti prašymą direktoriui</button>`}
+  }
+  $('#day').innerHTML=h;
+}
+function renderMine(me){
+  $('#mineWrap').hidden=!me;if(!me)return;
+  const rs=S.reqs.filter(r=>r.hostId===me.id&&(r.date>=today||r.date.startsWith(year))).sort((a,b)=>a.date.localeCompare(b.date));
+  $('#mine').innerHTML=rs.length?rs.map(r=>`<div class="li"><span class="t">${esc(r.date.slice(5).replace('-','.'))}</span><span class="f">${esc(TYPE[r.type]||'')}${r.note?` <span class="muted small">· ${esc(r.note)}</span>`:''}</span>${tag(r.status)}</div>`).join(''):`<p class="muted">Dar nepateikei nė vieno prašymo. Pasirink dieną kalendoriuje.</p>`;
+}
+function renderDir(){
+  $('#yr').textContent=year+' m.';
+  const p=S.reqs.filter(r=>r.status==='pending').sort((a,b)=>a.date.localeCompare(b.date));
+  $('#pend').innerHTML=p.length?p.map(r=>{const b=bal(r.hostId);return`<div class="li"><span class="t">${esc(r.date.slice(5).replace('-','.'))}</span><span class="f"><b>${esc(nm(r.hostId))}</b> <span class="muted small">· ${esc(TYPE[r.type]||'')} · tą dieną nebus ${onDay(r.date).length}/${LIMIT}${r.type==='paid'?` · liktų ${b.all-b.used-1} d.`:''}</span>${r.note?`<br><span class="small muted">${esc(r.note)}</span>`:''}</span><button class="ok" data-act="ap" data-id="${esc(r.id)}">Patvirtinti</button><button class="no" data-act="rj" data-id="${esc(r.id)}">Atmesti</button></div>`}).join(''):`<p class="muted">Naujų prašymų nėra.</p>`;
+  $('#hostT').innerHTML=S.hosts.map(h=>{const b=bal(h.id);return`<tr><td><b>${esc(h.name)}</b></td><td>${h.kind==='weekend'?'Savaitgaliais':'Darbo dienomis'}</td><td class="num">${b.used} / ${b.all}</td><td class="num">${b.wait}</td><td class="num"><b>${b.left}</b></td></tr>`}).join('')||`<tr><td colspan="6" class="muted">Vedėjų nėra.</td></tr>`;
+  $('#showL').innerHTML=S.shows.length?S.shows.slice().sort((a,b)=>String(a.time).localeCompare(String(b.time))).map(s=>`<div class="li"><span class="t">${esc(s.time)}</span><span class="f"><b>${esc(s.title)}</b><br><span class="small muted">${(s.days||[]).slice().sort().map(i=>DS[i]).join(', ')} · ${(s.hostIds||[]).map(id=>esc(nm(id))).join(', ')||'be vedėjų'}</span></span></div>`).join(''):`<p class="muted">Laidų dar nėra.</p>`;
+  if($('#shDays')&&!$('#shDays').children.length)$('#shDays').innerHTML=DS.map((d,i)=>`<label><input type="checkbox" value="${i}">${d}</label>`).join('');
+}
+
+async function submitReq(){
+  const me=meH(),d=S.sel;if(!me||S.busy)return;
+  if(!works(me.id,d))return toast('Šią dieną tu nedirbi');
+  if(onDay(d).some(r=>r.hostId===me.id))return toast('Šiai dienai prašymą jau turi');
+  if(onDay(d).length>=LIMIT)return toast('Ši diena jau pilna');
+  if(S.type==='paid'&&bal(me.id).left<1)return toast('Nebeliko apmokamų atostogų dienų');
+  const note=($('#note')?.value||'').trim().slice(0,200);
+  S.busy=true;render();
+  try{
+    for(const slot of [1,2]){
+      const r=await call({op:'claim',id:d+'_'+slot,data:{hostId:me.id,date:d,type:S.type,note,status:'pending'}});
+      if(r.ok){toast('Prašymas išsiųstas direktoriui');load();return}
+    }
+    toast('Kažkas ką tik užėmė paskutinę vietą šiai dienai');
+  }catch(e){fail(e)}finally{S.busy=false;render()}
+}
+const pinOk=p=>/^\d{4,6}$/.test(p);
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a!=='del'&&a!=='delHost'&&a!=='delShow')S.confirm=null;
+  try{
+  if(a==='pick'){S.pick=id;renderLogin();$('#lPin').focus()}
+  else if(a==='login'){const p=$('#lPin').value.trim();if(!S.pick)return toast('Pasirink savo vardą');const hh=await hash(p);
+    if(S.pick==='dir'){if(hh!==S.cfg.dirHash)return toast('Neteisingas PIN');S.dirH=hh;ls.set('m1dir',hh)}
+    else{const h=host(S.pick);if(!h||hh!==h.pinHash)return toast('Neteisingas PIN');S.me=h.id;S.pinH=hh;S.role=h.isPD?'pd':'host';ls.set('m1role',S.role);ls.set('m1me',h.id);ls.set('m1pin',hh)}
+    $('#lPin').value='';render()}
+  else if(a==='role'){S.role=b.dataset.r;ls.set('m1role',S.role);render();scrollTo({top:0,behavior:'smooth'})}
+  else if(a==='out'){S.me=S.pinH=S.dirH=null;S.role='host';['m1me','m1pin','m1dir'].forEach(k=>ls.set(k,null));S.pick=null;render()}
+  else if(a==='setup'){const p=$('#sPin').value.trim();if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');const hh=await hash(p);await S.db.doc('config/main').set({dirHash:hh});S.dirH=hh;ls.set('m1dir',hh);toast('Paruošta! Dabar pridėk vedėjus.')}
+  else if(a==='prev'||a==='next'){S.m.setMonth(S.m.getMonth()+(a==='next'?1:-1));renderCal()}
+  else if(a==='day'){S.sel=b.dataset.d;render();if(innerWidth<860)$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='type'){S.type=b.dataset.t;render()}
+  else if(a==='req')await submitReq();
+  else if(a==='ap'||a==='rj'){if(!isDir())return;await S.db.doc('requests/'+id).update({status:a==='ap'?'approved':'rejected',decided:Date.now()});toast(a==='ap'?'Patvirtinta':'Atmesta')}
+  else if(a==='del'){if(S.confirm!==id){S.confirm=id;return render()}S.confirm=null;await S.db.doc('requests/'+id).delete();toast('Pašalinta')}
+  else if(a==='addHost'){return;if(!isDir())return;const n=$('#hName').value.trim(),p=$('#hPin').value.trim();if(!n)return toast('Įrašyk vardą');if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');
+    await S.db.collection('hosts').doc().set({name:n,kind:$('#hKind').value,pinHash:await hash(p)});$('#hName').value=$('#hPin').value='';toast(n+' pridėtas – perduok jam PIN')}
+  else if(a==='delHost'||a==='delShow'){return;if(!isDir())return;if(S.confirm!==id){S.confirm=id;return render()}S.confirm=null;await S.db.doc((a==='delHost'?'hosts/':'shows/')+id).delete();toast('Pašalinta')}
+  else if(a==='setPin'){return;if(!isDir())return;const inp=document.querySelector(`.npin[data-id="${CSS.escape(id)}"]`),p=(inp?.value||'').trim();if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');await S.db.doc('hosts/'+id).update({pinHash:await hash(p)});toast(nm(id)+' PIN pakeistas');if(S.me===id){S.pinH=await hash(p);ls.set('m1pin',S.pinH)}}
+  else if(a==='addShow'){return;if(!isDir())return;const t=$('#shTitle').value.trim(),days=[...document.querySelectorAll('#shDays input:checked')].map(x=>+x.value),hs=[...document.querySelectorAll('#shHosts input:checked')].map(x=>x.value);
+    if(!t)return toast('Įrašyk laidos pavadinimą');if(!days.length)return toast('Pažymėk bent vieną dieną');
+    await S.db.collection('shows').doc().set({title:t,time:$('#shTime').value.trim(),days,hostIds:hs});$('#shTitle').value=$('#shTime').value='';document.querySelectorAll('#shDays input,#shHosts input').forEach(x=>x.checked=false);toast('Laida pridėta')}
+  else if(a==='dirPin'){if(!isDir())return;const p=$('#newDir').value.trim();if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');const hh=await hash(p);await S.db.doc('config/main').set({dirHash:hh});S.dirH=hh;ls.set('m1dir',hh);$('#newDir').value='';toast('PIN pakeistas')}
+  }catch(e){fail(e)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lPin')document.querySelector('[data-act=login]').click()});
+
+S.db=DB;
+let busyL=false,again=false;
+async function load(){
+  if(busyL){again=true;return}busyL=true;
+  try{const j=await call({op:'all'});
+    S.hosts=j.hosts.sort((a,b)=>String(a.name).localeCompare(String(b.name),'lt'));S.shows=j.shows;S.reqs=j.requests.filter(q=>typeof q.date==='string'&&q.date);
+    S.ready=true;render();
+  }catch(e){console.warn(e);if(!S.ready)$('#load').textContent='Nepavyksta pasiekti grafiko. Patikrink internetą ir perkrauk.'}
+  finally{busyL=false;if(again){again=false;load()}}
+}
+setInterval(load,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+load();
+}
+</script>
+</body></html>
