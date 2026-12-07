@@ -111,12 +111,13 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 .dh{font-size:13px;color:var(--blue);text-align:center;padding:4px 0;font-weight:600}
 .c{aspect-ratio:1/1;min-height:0;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:var(--card);border:2px solid transparent;border-radius:14px;font-weight:600;transition:transform .12s}.c:active{transform:scale(.94)}
 .c .n{font-size:15px}.c.past{opacity:.4}.c.td{background:var(--blue);color:#fff}.c.td .dots i{outline:1.5px solid #fff}
-.c.sel{border-color:var(--blue);background:var(--bg)}.c.full{background:light-dark(#fde3e1,#3a1614)}
+.c.sel{border-color:var(--blue);background:var(--bg)}.c.full{background:light-dark(#ffd2cf,#4a1a1d)}.c.full.sel{border-color:var(--red)}
 .c.nw{opacity:.3;background:transparent}.c.rng{background:light-dark(#dbe3ff,#1b2a7a)}.c.rng.nw{opacity:.55}.c.re{border-color:var(--blue);background:var(--blue);color:#fff}
 .rhint{font-size:13px;color:var(--mute);margin-top:8px}
-.c.mine{box-shadow:inset 0 0 0 2px var(--wait)}
-.dots{display:flex;gap:3px;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--wait)}.dots i.approved{background:var(--ok)}.c.full .dots i{background:var(--red)}
+
+.dots{display:flex;gap:3px;min-height:8px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--wait)}.dots i.approved{background:var(--ok)}.dots i.me{box-shadow:0 0 0 1.5px var(--bg),0 0 0 3px var(--ink)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend .ring::before{background:transparent!important;box-shadow:0 0 0 2px var(--ink);width:7px;height:7px}
 .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--k)}
 </style>
 <style>
@@ -136,7 +137,7 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
     <div class="calc">
       <div class="mhead"><button data-act="prev" aria-label="Ankstesnis mėnuo">‹</button><h2 id="mon"></h2><button data-act="next" aria-label="Kitas mėnuo">›</button></div>
       <div class="grid" id="grid"></div>
-      <div class="legend"><span style="--k:var(--wait)">laukia patvirtinimo</span><span style="--k:var(--ok)">patvirtinta</span><span style="--k:var(--red)">diena pilna (2/2)</span><span style="--k:var(--line)">blyškios – tavo nedarbo dienos</span></div>
+      <div class="legend"><span style="--k:var(--wait)">laukia patvirtinimo</span><span style="--k:var(--ok)">patvirtinta</span><span class="ring">tavo prašymas</span><span style="--k:var(--line)">blyškios – tavo nedarbo dienos</span></div>
       <p class="rhint" id="rhint">Kelios dienos iš karto: paspausk pirmą dieną, tada paskutinę – kaip renkantis skrydžio datas.</p>
     </div>
     <style>
@@ -284,7 +285,7 @@ function renderCal(){
   let h=DS.map(d=>`<div class="dh">${d}</div>`).join('')+'<div></div>'.repeat(first);
   for(let i=1;i<=n;i++){const d=y+'-'+pad(m+1)+'-'+pad(i),rs=onDay(d);
     const c=['c',d===today&&'td',(d===S.sel||d===S.end)&&'sel',S.end&&d>=S.sel&&d<=S.end&&'rng',S.end&&(d===S.sel||d===S.end)&&'re',rs.length>=LIMIT&&'full',rs.some(r=>r.hostId===S.me)&&'mine',meH()&&!isDir()&&!works(S.me,d)&&'nw',d<today&&'past'].filter(Boolean).join(' ');
-    h+=`<button class="${c}" data-act="day" data-d="${d}" aria-label="${esc(nice(d))}, nebus ${rs.length}"><span class="n">${i}</span><span class="dots">${rs.map(r=>`<i class="${esc(r.status)}"></i>`).join('')}</span></button>`}
+    h+=`<button class="${c}" data-act="day" data-d="${d}" aria-label="${esc(nice(d))}, nebus ${rs.length}"><span class="n">${i}</span><span class="dots">${rs.map(r=>`<i class="${esc(r.status)}${r.hostId===S.me?' me':''}"></i>`).join('')}</span></button>`}
   $('#grid').innerHTML=h;
 }
 function renderDay(me,dir){
