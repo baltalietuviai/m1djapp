@@ -158,7 +158,12 @@ input,select{min-height:44px;font-size:16px;border:1px solid var(--line);border-
 
 <style>
 #dir{border-top:6px solid var(--blue);padding:28px max(4vw,14px) 48px;max-width:1100px;margin:0 auto}
-#dir h2{font-size:28px;margin-bottom:4px}#dir h3{font-size:20px;margin:28px 0 8px}
+#dir h2{font-size:28px;margin-bottom:12px}
+.tabs{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;gap:4px;margin-bottom:14px}.tabs button{border:0;border-radius:999px;background:transparent;min-height:40px}.tabs button.on{background:var(--blue);color:#fff}
+.hcard{border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}.hcard summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px}.hcard summary::-webkit-details-marker{display:none}
+.hcard .nm{flex:1;font-weight:600}.hcard .lf{font:800 22px/1 Archivo,sans-serif;color:var(--blue);white-space:nowrap}.hcard .lf small{font:500 13px Inter,sans-serif;color:var(--mute)}
+.hcard .ar{transition:transform .2s;color:var(--mute)}.hcard[open] .ar{transform:rotate(90deg)}.hcard .bd{padding:0 16px 14px;border-top:1px solid var(--line)}
+.mini{height:6px;border-radius:3px;background:var(--card);overflow:hidden;display:flex;width:80px}.mini i{display:block;height:100%}.mini .u{background:var(--blue)}.mini .w{background:var(--wait)}#dir h3{font-size:20px;margin:28px 0 8px}
 .form{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:10px}
 .days{display:flex;flex-wrap:wrap;gap:6px}.days label{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font-size:14px}
 .days input{width:auto;min-height:0}
@@ -169,11 +174,10 @@ td.num{text-align:right;white-space:nowrap}
 #toast.on{transform:translate(-50%,0)}
 </style>
 <section id="dir" hidden>
-  <h2>Arnoldo (PD) pultas</h2><p class="muted">Tvirtink ir atmesk vedėjų prašymus. Vedėjus ir laidas tvarko Gustas.</p>
-  <h3>Laukia sprendimo</h3><div id="pend"></div>
-  <h3>Vedėjai ir atostoginiai <span class="muted small" id="yr"></span></h3>
-  <table class="stack"><thead><tr><th>Vardas</th><th>Dirba</th><th>Panaudota</th><th>Laukia</th><th>Liko</th></tr></thead><tbody id="hostT"></tbody></table>
-  <h3>Laidų tvarkaraštis</h3><div id="showL"></div>
+  <h2>PD pultas</h2>
+  <div class="tabs"><button data-act="ptab" data-t="pend" id="tbPend">Laukia sprendimo</button><button data-act="ptab" data-t="leave" id="tbLeave">Atostoginiai <span id="yr"></span></button></div>
+  <div id="pend"></div>
+  <div id="leave" hidden></div>
 </section>
 <div id="toast" role="status"></div>
 
@@ -207,7 +211,7 @@ const TYPE={paid:'Apmokamos',unpaid:'Neapmokamos'};
 const LIMIT=2,today=ymd(new Date()),year=String(new Date().getFullYear());
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
 const tab=Math.random().toString(36).slice(2);
-const S={db:null,user:null,owner:false,ready:false,cfg:{},hosts:[],shows:[],reqs:[],me:ls.get('m1me'),end:null,anchor:false,role:ls.get('m1role')||'host',pinH:ls.get('m1pin'),dirH:ls.get('m1dir'),pick:null,m:new Date(),sel:today,type:'paid',busy:false,confirm:null};
+const S={db:null,user:null,owner:false,ready:false,cfg:{},hosts:[],shows:[],reqs:[],me:ls.get('m1me'),ptab:'pend',openH:{},end:null,anchor:false,role:ls.get('m1role')||'host',pinH:ls.get('m1pin'),dirH:ls.get('m1dir'),pick:null,m:new Date(),sel:today,type:'paid',busy:false,confirm:null};
 S.m.setDate(1);
 const hash=async p=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('m1grafikas:'+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)};
@@ -310,8 +314,11 @@ function renderDir(){
   $('#yr').textContent=year+' m.';
   const p=S.reqs.filter(r=>r.status==='pending').sort((a,b)=>a.date.localeCompare(b.date));
   $('#pend').innerHTML=p.length?p.map(r=>{const b=bal(r.hostId);return`<div class="li"><span class="t">${esc(r.date.slice(5).replace('-','.'))}</span><span class="f"><b>${esc(nm(r.hostId))}</b> <span class="muted small">· ${esc(TYPE[r.type]||'')} · tą dieną nebus ${onDay(r.date).length}/${LIMIT}${r.type==='paid'?` · liktų ${b.all-b.used-1} d.`:''}</span>${r.note?`<br><span class="small muted">${esc(r.note)}</span>`:''}</span><button class="ok" data-act="ap" data-id="${esc(r.id)}">Patvirtinti</button><button class="no" data-act="rj" data-id="${esc(r.id)}">Atmesti</button></div>`}).join(''):`<p class="muted">Naujų prašymų nėra.</p>`;
-  $('#hostT').innerHTML=S.hosts.map(h=>{const b=bal(h.id);return`<tr><td><b>${esc(h.name)}</b></td><td>${h.kind==='weekend'?'Savaitgaliais':'Darbo dienomis'}</td><td class="num">${b.used} / ${b.all}</td><td class="num">${b.wait}</td><td class="num"><b>${b.left}</b></td></tr>`}).join('')||`<tr><td colspan="6" class="muted">Vedėjų nėra.</td></tr>`;
-  $('#showL').innerHTML=S.shows.length?S.shows.slice().sort((a,b)=>String(a.time).localeCompare(String(b.time))).map(s=>`<div class="li"><span class="t">${esc(s.time)}</span><span class="f"><b>${esc(s.title)}</b><br><span class="small muted">${(s.days||[]).slice().sort().map(i=>DS[i]).join(', ')} · ${(s.hostIds||[]).map(id=>esc(nm(id))).join(', ')||'be vedėjų'}</span></span></div>`).join(''):`<p class="muted">Laidų dar nėra.</p>`;
+  $('#tbPend').className=S.ptab==='pend'?'on':'';$('#tbLeave').className=S.ptab==='leave'?'on':'';
+  $('#tbPend').textContent='Laukia sprendimo'+(p.length?' ('+p.length+')':'');
+  $('#pend').hidden=S.ptab!=='pend';$('#leave').hidden=S.ptab!=='leave';
+  $('#leave').innerHTML=S.hosts.map(h=>{const b=bal(h.id),rs=S.reqs.filter(r=>r.hostId===h.id&&r.date.startsWith(year)&&r.status!=='rejected').sort((a,c)=>a.date.localeCompare(c.date));
+    return`<details class="hcard" data-id="${esc(h.id)}" ${S.openH[h.id]?'open':''}><summary><span class="ar">›</span><span class="nm">${esc(h.name)}<br><span class="small muted">${h.kind==='weekend'?'Savaitgaliais':'Darbo dienomis'}</span></span><span class="mini" aria-hidden="true"><i class="u" style="width:${b.used/b.all*100}%"></i><i class="w" style="width:${b.wait/b.all*100}%"></i></span><span class="lf">${b.left} <small>iš ${b.all}</small></span></summary><div class="bd"><p class="small muted" style="margin:10px 0 4px">Panaudota ${b.used} · laukia ${b.wait} · liko ${b.left} apmokamų d.</p>${rs.length?rs.map(r=>`<div class="li"><span class="t">${esc(r.date.slice(5).replace('-','.'))}</span><span class="f">${esc(TYPE[r.type]||'')}</span>${tag(r.status)}</div>`).join(''):'<p class="small muted">Šiais metais laisvų dienų dar neprašė.</p>'}</div></details>`}).join('')||'<p class="muted">Vedėjų nėra.</p>';
   if($('#shDays')&&!$('#shDays').children.length)$('#shDays').innerHTML=DS.map((d,i)=>`<label><input type="checkbox" value="${i}">${d}</label>`).join('');
 }
 
@@ -387,6 +394,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='setup'){const p=$('#sPin').value.trim();if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');const hh=await hash(p);await S.db.doc('config/main').set({dirHash:hh});S.dirH=hh;ls.set('m1dir',hh);toast('Paruošta! Dabar pridėk vedėjus.')}
   else if(a==='prev'||a==='next'){S.m.setMonth(S.m.getMonth()+(a==='next'?1:-1));renderCal()}
   else if(a==='day'){const dd=b.dataset.d,hm=meH()&&!isDir();if(hm&&S.anchor&&!S.end&&dd>S.sel){S.end=dd;S.anchor=false}else{S.sel=dd;S.end=null;S.anchor=hm};render();if(innerWidth<860)$('#day').scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='ptab'){S.ptab=b.dataset.t;render()}
   else if(a==='clr'){S.end=null;S.anchor=true;render()}
   else if(a==='reqR')await submitRange();
   else if(a==='type'){S.type=b.dataset.t;render()}
@@ -403,6 +411,7 @@ document.addEventListener('click',async ev=>{
   else if(a==='dirPin'){if(!isDir())return;const p=$('#newDir').value.trim();if(!pinOk(p))return toast('PIN turi būti 4–6 skaičiai');const hh=await hash(p);await S.db.doc('config/main').set({dirHash:hh});S.dirH=hh;ls.set('m1dir',hh);$('#newDir').value='';toast('PIN pakeistas')}
   }catch(e){fail(e)}
 });
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('hcard'))S.openH[d.dataset.id]=d.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='lPin'||e.target.id==='lPin2'))document.querySelector('[data-act=login]').click()});
 
 S.db=DB;
